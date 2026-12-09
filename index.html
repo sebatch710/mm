@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مِراس | من التعلّم إلى الاحتراف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        :root {
+            --bg-main: #ffffff;
+            --bg-card: #ffffff;
+            --bg-soft: #f8fafc;
+            --bg-hover: #f1f5f9;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-glow: rgba(37, 99, 235, 0.12);
+            --accent-purple: #7c3aed;
+            --accent-green: #16a34a;
+            --accent-orange: #ea580c;
+            --accent-yellow: #ca8a04;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.8;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .page-transition {
+            animation: slideFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        /* Focus Accessibility */
+        .card:focus-visible,
+        .intro-banner:focus-visible,
+        .back-btn:focus-visible,
+        .whatsapp-btn:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-color: var(--primary);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0 20px 0;
+        }
+        header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: var(--primary-glow);
+            color: var(--primary);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            margin-bottom: 16px;
+        }
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 780px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+        
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 22px 28px;
+            margin: 25px 0 30px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        .intro-banner:hover,
+        .intro-banner:focus-visible {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        .intro-icon {
+            font-size: 2.2rem;
+            background: var(--primary-glow);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            flex-shrink: 0;
+        }
+        
+        /* Search */
+        .search-container {
+            margin: 20px auto 35px auto;
+            max-width: 620px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 16px 24px;
+            background: var(--bg-main);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+        .search-input::placeholder { color: var(--text-light); }
+        
+        /* Section Headers */
+        .section-header {
+            font-size: 1.6rem;
+            margin: 35px 0 12px 0;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+        
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+        
+        /* Cards */
+        .card {
+            position: relative;
+            min-height: 310px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 22px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--shadow-sm);
+            background-color: var(--bg-card);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.92) 70%, rgba(255,255,255,0.98) 100%);
+            z-index: 1;
+        }
+        .card:hover,
+        .card:focus-visible {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+        .card-content { position: relative; z-index: 2; }
+        .card-badge {
+            display: inline-block;
+            background: var(--primary-glow);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .card h3 { 
+            font-size: 1.3rem; 
+            font-weight: 800; 
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-btn {
+            background: var(--bg-soft);
+            color: var(--primary);
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        .card:hover .card-btn,
+        .card:focus-visible .card-btn { 
+            background: var(--primary); 
+            color: #fff;
+            border-color: var(--primary);
+        }
+        
+        /* Detail Views */
+        .page-view { display: none; }
+        .back-btn {
+            background: var(--bg-main);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            padding: 11px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-bottom: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .back-btn:hover { 
+            background: var(--primary); 
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .detail-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-sm);
+        }
+        .hook-box {
+            background: var(--bg-soft);
+            border-right: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 18px 0;
+            line-height: 1.7;
+        }
+        .info-card {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 22px;
+            margin: 15px 0;
+        }
+        .info-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .text-body {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+        .academic-note {
+            background: #eff6ff;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            margin-top: 12px;
+        }
+        
+        /* Lists */
+        .req-list {
+            list-style: none;
+            padding-right: 0;
+        }
+        .req-list li {
+            position: relative;
+            padding-right: 25px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+        .req-list li::before {
+            content: "✦";
+            position: absolute;
+            right: 0;
+            color: var(--primary);
+            font-weight: 800;
+        }
+        
+        /* Tech Tags */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .tech-tag {
+            background: var(--primary-glow);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        
+        /* Roadmap */
+        .roadmap-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .roadmap-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-top: 18px;
+            padding-bottom: 10px;
+        }
+        .roadmap-step {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.92rem;
+        }
+        .roadmap-step small {
+            display: block;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            margin-top: 2px;
+        }
+        .roadmap-arrow {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+        .project-card {
+            background: var(--bg-soft);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .project-meta {
+            font-size: 0.84rem;
+            color: var(--text-main);
+            background: var(--bg-main);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+        .badge-beginner { background: rgba(22, 163, 74, 0.12); color: var(--accent-green); }
+        .badge-inter { background: rgba(202, 138, 4, 0.12); color: var(--accent-yellow); }
+        .badge-adv { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
+        
+        /* Video - Responsive 9:16 for Shorts, 16:9 for regular */
+        .video-container {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-top: 15px;
+            background: #000;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .video-container.vertical {
+            padding-bottom: 177.78%; /* 9:16 */
+            max-width: 380px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .video-container.horizontal {
+            padding-bottom: 56.25%; /* 16:9 */
+        }
+        .video-container iframe {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            border: 0;
+        }
+        
+        /* Shorts Grid */
+        .shorts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+        }
+        .short-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Next Step */
+        .next-step-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+            border: 1px solid rgba(22, 163, 74, 0.2);
+            border-radius: 18px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .next-step-box h3 {
+            color: var(--accent-green);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        
+        /* Footer */
+        .footer-banner {
+            text-align: center;
+            padding: 40px 20px 10px 20px;
+            margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.9;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+        }
+        .whatsapp-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: #fff;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .intro-banner { flex-direction: column; text-align: center; }
+            .roadmap-flow { flex-direction: column; align-items: stretch; }
+            .roadmap-arrow { text-align: center; transform: rotate(90deg); }
+            .whatsapp-btn { width: 52px; height: 52px; bottom: 18px; left: 18px; }
+            .whatsapp-btn svg { width: 26px; height: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- HOME VIEW -->
+        <div id="homeView" class="page-transition">
+            <header>
+                <h1>مِراس</h1>
+                <span class="hero-tag">من التعلّم إلى الاحتراف</span>
+                <p>
+                    محتار بعد التخرج تمشي في أي طريق؟<br>
+                    مِراس بيساعدك تفهم تخصصك الجامعي، وتتعرف على المجالات المهنية المتاحة ليك، وتشوف المهارات والتقنيات والمشاريع البتحتاجها عشان تبدأ خطواتك العملية بصورة واضحة.
+                </p>
+                
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" 
+                    aria-label="البحث عن تخصص أو مجال أو تقنية برمجية"
+                    placeholder="🔍 ابحث عن تخصص، مجال، تقنية، أو لغة برمجة (سي شارب، بايثون، فلاتر، خوارزميات...)" 
+                    oninput="handleSearch()">
+                </div>
+            </header>
+            
+            <!-- INTRO BANNER -->
+            <div class="intro-banner" role="button" tabindex="0" aria-label="دليل البداية الشامل للمقبلين على البرمجة والجامعة" onclick="openIntroPage()" onkeydown="handleCardKeydown(event, openIntroPage)">
+                <div class="intro-icon" aria-hidden="true">💡</div>
+                <div style="flex-grow: 1;">
+                    <h3 style="font-size: 1.2rem; color: var(--primary); font-weight: 800;">
+                        جديد في البرمجة أو مقبل على الكلية؟ اضغط هنا!
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px;">
+                        فهم مبسط لماهية البرمجة، كيف تجهز نفسك للكلية، وهل المجال يناسبك، مع فيديوهات توضيحية.
+                    </p>
+                </div>
+                <div class="card-btn">دليل البداية الشامل ←</div>
+            </div>
+            
+            <div id="searchResultsSection" style="display: none; margin-bottom: 30px;" aria-live="polite">
+                <div class="section-header" style="color: var(--primary);">🔍 نتائج البحث:</div>
+                <div class="grid" id="searchResultsGrid"></div>
+            </div>
+            
+            <div id="mainContentGroup">
+                <div class="section-header">🎓 اختار تخصصك الجامعي</div>
+                <p class="section-desc">
+                    اختار تخصصك، وبعدها اكتشف المجالات المهنية الأقرب ليك والطريق البمشي بيك من الدراسة لسوق العمل.
+                </p>
+                <div class="grid" id="majorsGrid"></div>
+            </div>
+            
+            <div class="footer-banner">
+                تخصصك الجامعي بحدد نقطة البداية، لكن المجال البتمشي فيه والمهارات البتبنيها والمشاريع البتنفذها هي البتحدد مسارك المهني.<br>
+                <span style="color: var(--primary); font-size: 1.15rem; margin-top: 10px; display: inline-block; font-weight: 800;">
+                    اعرف طريقك.. وابدأ خطوتك
+                </span>
+            </div>
+        </div>
+        
+        <!-- INTRO PAGE -->
+        <div id="introPage" class="page-view">
+            <button type="button" class="back-btn" onclick="goHome()">← أرجع للرئيسية</button>
+            
+            <div class="detail-hero">
+                <h1 style="font-size: 2rem; margin-bottom: 12px; color: var(--primary);">
+                    🎓 كيف تجهز نفسك للبرمجة والجامعة من الصفر؟
+                </h1>
+                <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.9;">
+                    البرمجة ليست حظًا ولا طلاسم! البرمجة ببساطة هي إنك تعلم الكمبيوتر كيف يحل ليك مشكلة بأسلوب منطقي وخطوات مرتبة. التخصص الجامعي يمنحك الأساس الأكاديمي، بينما المجال المهني هو اختيارك العملي لتبني عليه مستقبلك بالتدرج والتطبيق المستمر.
+                </p>
+                
+                <h3 style="margin-top: 25px; color: var(--accent-purple); font-size: 1.2rem;">
+                    🎥 فيديو: نصائح مهمة قبل دخول كلية حاسبات أو مجال البرمجة
+                </h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 8px;">
+                    مقدمة ممتازة توضح الخريطة والطريقة الصحيحة للتجهيز:
+                </p>
+                <div class="video-container horizontal">
+                    <iframe src="https://www.youtube.com/embed/8zoGqWZXU7c" title="نصائح مهمة قبل دخول كلية حاسبات أو مجال البرمجة" loading="lazy" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <h2 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--primary);">⚡ فيديوهات توضيحية للمبتدئين:</h2>
+            <div class="shorts-grid">
+                <div class="short-card">
+                    <h4 style="margin-bottom: 10px; color: var(--primary); font-size: 1.1rem;">
+                        1️⃣ ما هي البرمجة؟ بكل بساطة
+                    </h4>
+                    <div class="video-container vertical">
+                        <iframe src="https://www.youtube.com/embed/oPAg__f8qdY" title="ما هي البرمجة بكل بساطة" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="short-card">
+                    <h4 style="margin-bottom: 10px; color: var(--accent-green); font-size: 1.1rem;">
+                        2️⃣ سوق العمل والتجهيز البرمجي 💵
+                    </h4>
+                    <div class="video-container vertical">
+                        <iframe src="https://www.youtube.com/embed/UTiox5ULqrk" title="سوق العمل والتجهيز البرمجي" loading="lazy" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MAJOR DETAIL VIEW -->
+        <div id="majorPage" class="page-view">
+            <button type="button" class="back-btn" onclick="goHome()">← أرجع لتخصصات الجامعة</button>
+            
+            <div class="detail-hero">
+                <span id="majorCode" class="card-badge"></span>
+                <h1 id="majorTitle" style="font-size: 2.2rem; margin-top: 8px; color: var(--text-main);"></h1>
+                <div id="majorFocus" class="hook-box"></div>
+                
+                <div class="info-card">
+                    <h4 style="color: var(--primary);">📘 ما هو التخصص؟</h4>
+                    <p id="majorOverview" class="text-body"></p>
+                </div>
+                <div class="info-card">
+                    <h4 style="color: var(--accent-purple);">🎓 ماذا يدرس الطالب؟ (مقررات إرشادية)</h4>
+                    <p id="majorStudies" class="text-body"></p>
+                    <div class="academic-note">
+                        <strong>ملاحظة أكاديمية:</strong> المقررات المذكورة هنا إرشادية لتوضيح طبيعة التخصص ومجالاته الأساسية، وقد تختلف مسميات المواد أو ترتيبها من جامعة لأخرى حسب الخطة الدراسية المعتمدة في كل كلية.
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h4 style="color: var(--accent-green);">💼 مجالات وفرص العمل المتاحة للخريج:</h4>
+                    <p id="majorCareers" class="text-body"></p>
+                </div>
+                <div class="info-card" style="border-color: rgba(124, 58, 237, 0.2);">
+                    <h4 style="color: var(--accent-purple);">💡 تنبيه مهم عن الانتقال للمجال المهني:</h4>
+                    <p class="text-body">
+                        التخصص الجامعي لا يعني الانحصار في وظيفة واحدة بمسماها الأكاديمي. التخصص يمنحك الأساس المتين، بينما اختيارك للمجال المهني وتحديد التقنيات التي تتقنها والمشاريع الحقيقية التي تبنيها وتطورها باستمرار هو ما يصنع جاهزيتك لسوق العمل.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="section-header">🛠️ المجالات المهنية الأقرب للتخصص:</div>
+            <p class="section-desc">هذه من أبرز المجالات التي يمكنك التدرج في تعلمها وبناء خبرة عملية فيها بناءً على هذا التخصص:</p>
+            <div class="grid" id="majorFieldsGrid"></div>
+        </div>
+        
+        <!-- FIELD DETAIL VIEW -->
+        <div id="fieldPage" class="page-view">
+            <button type="button" class="back-btn" onclick="goBackToMajor()">← أرجع للتخصص الجامعي</button>
+            
+            <div class="detail-hero">
+                <span id="fieldCategory" class="card-badge"></span>
+                <h1 id="fieldTitle" style="font-size: 2rem; margin-top: 8px; color: var(--text-main);"></h1>
+                <div id="fieldHook" class="hook-box"></div>
+                
+                <div class="info-card">
+                    <h4 style="color: var(--primary);">📖 1. ما هو المجال؟</h4>
+                    <p id="fieldDef" class="text-body"></p>
+                </div>
+                <div class="info-card">
+                    <h4 style="color: var(--accent-purple);">💻 2. ماذا يفعل المتخصص؟</h4>
+                    <p id="fieldDaily" class="text-body"></p>
+                </div>
+                <div class="info-card">
+                    <h4 style="color: var(--accent-green);">🏢 3. أين تتوفر فرص العمل؟</h4>
+                    <p id="fieldJobs" class="text-body"></p>
+                </div>
+                <div class="info-card">
+                    <h4 style="color: var(--accent-orange);">⚡ 4. المتطلبات والأجهزة والأساسيات:</h4>
+                    <ul id="fieldReqs" class="req-list"></ul>
+                </div>
+                <div class="info-card">
+                    <h4 style="color: var(--primary);">🧠 5. المهارات المطلوبة:</h4>
+                    <ul id="fieldSkills" class="req-list"></ul>
+                </div>
+                <div class="info-card">
+                    <h4 style="color: var(--accent-yellow);">🛠️ 6. لغات البرمجة والتقنيات والأدوات:</h4>
+                    <div id="fieldTechs" class="tech-tags"></div>
+                </div>
+            </div>
+            
+            <!-- ROADMAP -->
+            <div class="roadmap-container">
+                <h3 style="color: var(--accent-purple); font-size: 1.2rem;">🗺️ 7. خارطة الطريق (Roadmap)</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px;">
+                    المسار المقترح للتعلم التدريجي من الأساسيات إلى المستويات المتقدمة (الوصول لمستوى احترافي يتطلب تطبيقاً عملياً ومشاريع مستمرة بعد إكمال الأساسيات):
+                </p>
+                <div id="fieldRoadmap" class="roadmap-flow"></div>
+            </div>
+            
+            <!-- PROJECTS -->
+            <div class="detail-hero">
+                <h3 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 12px;">🚀 8. مشاريع للتطبيق العملي (متدرجة في 3 مستويات):</h3>
+                <div id="fieldProjects" class="projects-grid"></div>
+            </div>
+            
+            <!-- AI SECTION -->
+            <div class="detail-hero" style="border-color: rgba(124, 58, 237, 0.2);">
+                <h3 style="color: var(--accent-purple); font-size: 1.2rem; margin-bottom: 10px;">🤖 9. كيف يغير الذكاء الاصطناعي هذا المجال؟</h3>
+                <p id="fieldAiText" class="text-body"></p>
+            </div>
+            
+            <!-- VIDEO INTRO -->
+            <div class="detail-hero">
+                <h3 style="color: var(--primary); font-size: 1.2rem;">🎥 10. فيديو مقدمة عن المجال:</h3>
+                <div id="fieldVideoContainer" class="video-container"></div>
+                <div id="fieldVideoExtra" style="margin-top: 18px;"></div>
+            </div>
+            
+            <!-- NEXT STEP -->
+            <div class="next-step-box">
+                <h3>📌 خطوتك التالية:</h3>
+                <p class="text-body" style="color: var(--text-main);">
+                    بعد ما عرفت فكرة المجال والمهارات المطلوبة والطريق المقترح، الخطوة الجاية هي تبدأ بالتعلم والتطبيق بصورة عملية.<br><br>
+                    ما محتاج تتعلم كل حاجة في يوم واحد، ولا إنهاء مسار نظري واحد يكفي وحده للوصول للاحتراف.<br>
+                    ابدأ بالأساسيات، طبق بإيدك، نفذ مشاريع صغيرة ثم متوسطة، وطور مستواك بالممارسة المستمرة خطوة بخطوة.<br><br>
+                    <strong>المهم ما تكون عارف الطريق وبس؛ المهم تبدأ تمشي فيه وتبني خبرتك بالتطبيق.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- WhatsApp Button (Home Page Only) -->
+    <a id="homeWhatsappBtn"
+       href="https://wa.me/249961699613?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D9%90%D8%B1%D8%A7%D8%B3" 
+       class="whatsapp-btn" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="تواصل معنا عبر واتساب للاستفسار عن منصة مِراس">
+        <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+    
+    <script>
+        let currentMajorId = null;
+        
+        // Video mapping by field ID
+        const fieldVideos = {
+            frontend: {
+                videos: [
+                    { url: "https://youtube.com/shorts/o9e_irp-joY", type: "short", title: "الفيديو الأول - تطوير الواجهات الأمامية" },
+                    { url: "https://youtube.com/shorts/DJ_UQ4KPCTE", type: "short", title: "الفيديو الثاني - تطوير الواجهات الأمامية" }
+                ]
+            },
+            backend: {
+                videos: [
+                    { url: "https://youtube.com/shorts/rpf5HfStiok", type: "short", title: "تطوير الواجهات الخلفية (Backend)" }
+                ]
+            },
+            fullstack: {
+                videos: [
+                    { url: "https://youtube.com/shorts/zDsm8UzIl7Y", type: "short", title: "تطوير التطبيقات المتكاملة (Full Stack)" }
+                ]
+            },
+            mobile: {
+                videos: [
+                    { url: "https://youtu.be/lIT48549JkQ", type: "horizontal", title: "تطوير تطبيقات الموبايل (Mobile Development)" }
+                ]
+            },
+            qa: {
+                videos: [
+                    { url: "https://youtube.com/shorts/XBzFVek00GI", type: "short", title: "اختبار البرمجيات (Software Testing)" }
+                ]
+            },
+            algorithms: {
+                videos: [
+                    { url: "https://www.youtube.com/embed/8zoGqWZXU7c", type: "horizontal", title: "أساسيات حل المشكلات والخوارزميات" }
+                ]
+            },
+            cybersecurity: {
+                videos: [
+                    { url: "https://youtu.be/KNSWYT7kH8Y", type: "horizontal", title: "الأمن السيبراني (Cybersecurity)" }
+                ]
+            },
+            database: {
+                videos: [
+                    { url: "https://youtube.com/shorts/AVnlyxn-Al4", type: "short", title: "تطوير قواعد البيانات (Database Development)" }
+                ]
+            },
+            networking: {
+                videos: [
+                    { url: "https://youtube.com/shorts/LpdBGRBee7s", type: "short", title: "الشبكات (Networking)" }
+                ]
+            },
+            cloud: {
+                videos: [
+                    { url: "https://youtube.com/shorts/N2XguepnGqY", type: "short", title: "الحوسبة السحابية (Cloud Computing)" }
+                ]
+            },
+            sysadmin: {
+                videos: [
+                    { url: "https://youtube.com/shorts/PNVH1u9iON4", type: "short", title: "إدارة الأنظمة (Systems Administration)" }
+                ]
+            },
+            itsupport: {
+                videos: [
+                    { url: "https://youtu.be/l1s6gGOGKG8", type: "horizontal", title: "الدعم الفني (Technical Support)" }
+                ]
+            },
+            devops: {
+                videos: [
+                    { url: "https://youtube.com/shorts/kK62vIH1UPk", type: "short", title: "DevOps" }
+                ]
+            },
+            dataanalysis: {
+                videos: [
+                    { url: "https://youtube.com/shorts/gSXRxQfAEYs", type: "short", title: "تحليل البيانات (Data Analysis)" }
+                ]
+            },
+            businessanalysis: {
+                videos: [
+                    { url: "https://youtu.be/a37Rud5gjPM", type: "horizontal", title: "تحليل الأعمال (Business Analysis)" }
+                ]
+            },
+            systemsanalysis: {
+                videos: [
+                    { url: "https://youtube.com/shorts/or8NGGFiwVs", type: "short", title: "تحليل النظم (Systems Analysis)" }
+                ]
+            },
+            erp: {
+                videos: [
+                    { url: "https://youtu.be/GQ8tvQZtoOc", type: "horizontal", title: "تخطيط موارد المؤسسات (ERP)" }
+                ]
+            },
+            itpm: {
+                videos: [
+                    { url: "https://youtube.com/shorts/HwIaczfGhwM", type: "short", title: "إدارة مشاريع تقنية المعلومات (IT Project Management)" }
+                ]
+            },
+            machinelearning: {
+                videos: [
+                    { url: "https://youtube.com/shorts/12FDIoM1j0M", type: "short", title: "تعلم الآلة (Machine Learning)" }
+                ]
+            },
+            deeplearning: {
+                videos: [
+                    { url: "https://youtube.com/shorts/1sF-HCp2u2s", type: "short", title: "التعلم العميق (Deep Learning)" }
+                ]
+            },
+            datascience: {
+                videos: [
+                    { url: "https://youtube.com/shorts/v76MtxtxEyo", type: "short", title: "علم البيانات (Data Science)" }
+                ]
+            },
+            computervision: {
+                videos: [
+                    { url: "https://youtube.com/shorts/It5PEMz2-oM", type: "short", title: "الرؤية الحاسوبية (Computer Vision)" }
+                ]
+            },
+            nlp: {
+                videos: [
+                    { url: "https://youtube.com/shorts/hHmrQkS6cMY", type: "short", title: "معالجة اللغة الطبيعية (NLP)" }
+                ]
+            },
+            genai: {
+                videos: [
+                    { url: "https://youtube.com/shorts/GezA5gogVTU", type: "short", title: "الذكاء الاصطناعي التوليدي (Generative AI)" }
+                ]
+            },
+            aiengineering: {
+                videos: [
+                    { url: "https://youtube.com/shorts/okdSqGrr4x4", type: "short", title: "هندسة الذكاء الاصطناعي (AI Engineering)" }
+                ]
+            }
+        };
+        
+        // Majors Data
+        const majors = {
+            SE: {
+                code: "Software Engineering",
+                title: "هندسة البرمجيات",
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
+                hook: "لو داير تعرف كيف البرامج الكبيرة بتتبني من مجرد فكرة لحد ما تصل لمستخدمين حقيقيين، فهندسة البرمجيات بتديك الأساس لفهم دورة بناء النظام كاملة من تحليل المشكلة والتصميم والبرمجة لحد الاختبار والنشر والصيانة.",
+                overview: "هندسة البرمجيات بتركز على بناء البرامج والأنظمة بطريقة منظمة وقابلة للتطوير والصيانة. الطالب ما بتعلم البرمجة بس، بل بتعلم كيف يفهم المشكلة، يحلل المتطلبات، يصمم النظام، يكتب الكود، يختبره، ينشره ويحافظ عليه مع مرور الوقت.",
+                studies: "البرمجة، البرمجة كائنية التوجه، هياكل البيانات والخوارزميات، قواعد البيانات، هندسة المتطلبات، تصميم البرمجيات، هندسة البرمجيات، اختبار البرمجيات، أمن البرمجيات، تصميم الأنظمة وإدارة دورة حياة البرمجيات.",
+                careers: "من التخصصات التي تتوفر لخريجيها مسارات مهنية متنوعة، منها تطوير الخوادم، تطوير الواجهات، تطوير التطبيقات المتكاملة، تطوير تطبيقات الهاتف، اختبار البرمجيات وضمان الجودة، هندسة البرمجيات المعمارية، والتطوير والتشغيل.",
+                fields: ["backend", "frontend", "fullstack", "mobile", "qa", "devops"]
+            },
+            CS: {
+                code: "Computer Science",
+                title: "علوم الحاسوب",
+                image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop",
+                hook: "لو داير تفهم كيف الكمبيوتر بيحل المشكلات، وكيف الخوارزميات والبيانات بتخلي الأنظمة قادرة تتعامل مع مسائل معقدة، فعلوم الحاسوب بتديك الأساس العلمي الواسع البتقدر تبني فوقو مجالك المهني.",
+                overview: "علوم الحاسوب بتركز على أساسيات الحوسبة والبرمجة والخوارزميات والبيانات وطريقة حل المشكلات باستخدام الحاسوب. التخصص بدي الطالب أساسًا قويًا يفتح ليه أكثر من مسار مهني.",
+                studies: "البرمجة، هياكل البيانات، الخوارزميات، قواعد البيانات، أنظمة التشغيل، الشبكات، الذكاء الاصطناعي، الرياضيات الحاسوبية، حل المشكلات وتصميم الخوارزميات.",
+                careers: "من المجالات التي تتوفر لخريجي علوم الحاسوب فرص عمل فيها: تطوير الخوادم، علم البيانات، الخوارزميات وحل المشكلات، الأمن السيبراني، الرؤية الحاسوبية، وقواعد البيانات.",
+                fields: ["backend", "datascience", "algorithms", "cybersecurity", "computervision", "database"]
+            },
+            IT: {
+                code: "Information Technology",
+                title: "تقنية المعلومات",
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop",
+                hook: "البرامج ما بتشتغل براها؛ في شبكات وسيرفرات وأنظمة وبنية تقنية الزم كلها تشتغل مع بعض، وهنا بيظهر دور تقنية المعلومات.",
+                overview: "تقنية المعلومات بتركز على تشغيل وإدارة التقنيات والبنية التحتية التي تعتمد عليها المؤسسات، مثل الشبكات والأنظمة والخوادم والحوسبة السحابية والدعم التقني والأمن.",
+                studies: "الشبكات، أنظمة التشغيل، إدارة الأنظمة، قواعد البيانات، أمن المعلومات، الحوسبة السحابية، البنية التحتية، الدعم الفني وإدارة الموارد التقنية.",
+                careers: "تتوفر لخريج تقنية المعلومات فرص مهنية في مجالات مثل الشبكات، الأمن السيبراني، الحوسبة السحابية، إدارة الأنظمة، الدعم الفني، والتطوير والتشغيل.",
+                fields: ["networking", "cybersecurity", "cloud", "sysadmin", "itsupport", "devops"]
+            },
+            IS: {
+                code: "Information Systems",
+                title: "نظم المعلومات",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+                hook: "الشركات عندها بيانات وعمليات ومشاكل يومية، ونظم المعلومات بتربط التقنية باحتياجات العمل عشان تحول المشاكل لحلول عملية.",
+                overview: "نظم المعلومات بتركز على استخدام التقنية والبيانات والأنظمة لمساعدة المؤسسات في إدارة أعمالها وتحسين العمليات واتخاذ قرارات أفضل. التخصص بيجمع بين فهم التقنية وفهم احتياجات المؤسسات.",
+                studies: "تحليل الأنظمة، تحليل الأعمال، قواعد البيانات، تحليل البيانات، نمذجة الأنظمة، إدارة المشاريع التقنية، نظم المؤسسات وإدارة المعلومات.",
+                careers: "يمكن لخريج نظم المعلومات التوجه إلى مجالات تتوفر فيها فرص عمل مثل تحليل البيانات، تحليل الأعمال، تحليل الأنظمة، قواعد البيانات، أنظمة تخطيط موارد المؤسسات، وإدارة مشاريع تقنية المعلومات.",
+                fields: ["dataanalysis", "businessanalysis", "systemsanalysis", "database", "erp", "itpm"]
+            },
+            AI_MAJOR: {
+                code: "Artificial Intelligence",
+                title: "الذكاء الاصطناعي",
+                image: "https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=800&auto=format&fit=crop",
+                hook: "لو مهتم تعرف كيف نخلي الكمبيوتر يتعلم من البيانات، يتعرف على الصور، يفهم الكلام، ويتوقع النتائج، فتخصص الذكاء الاصطناعي بيديك الأساس العلمي والعملي لبناء الأنظمة الذكية.",
+                overview: "الذكاء الاصطناعي تخصص جامعي بيركز على بناء أنظمة قادرة على التعلم من البيانات، واكتشاف الأنماط، والتنبؤ بالنتائج، والتعامل مع النصوص والصور والصوت. التخصص بيجمع بين البرمجة والرياضيات والإحصاء والبيانات والخوارزميات.",
+                studies: "البرمجة، الرياضيات، الإحصاء والاحتمالات، هياكل البيانات والخوارزميات، معالجة البيانات، تعلم الآلة، التعلم العميق، معالجة اللغة الطبيعية، الرؤية الحاسوبية والذكاء الاصطناعي التوليدي.",
+                careers: "تتوفر لخريجي الذكاء الاصطناعي مسارات مهنية متنوعة مثل تعلم الآلة، التعلم العميق، علم البيانات، الرؤية الحاسوبية، معالجة اللغة الطبيعية، الذكاء الاصطناعي التوليدي، وهندسة الذكاء الاصطناعي.",
+                fields: ["machinelearning", "deeplearning", "datascience", "computervision", "nlp", "genai", "aiengineering"]
+            }
+        };
+        
+        // Fields Data
+        const fields = {
+            frontend: {
+                title: "تطوير الواجهات الأمامية (Frontend Development)",
+                category: "هندسة البرمجيات / علوم الحاسوب",
+                hook: "لو داير تعرف كيف بتتحول التصاميم لتطبيقات ويب حقيقية بتشوفها وتتفاعل معاها، فمجال تطوير الواجهات الأمامية هو البداية.",
+                def: "تطوير الواجهات الأمامية هو الجزء المسؤول عن كل ما يراه المستخدم ويتفاعل معه في التطبيق أو الموقع، من الأزرار والألوان والتخطيطات إلى الحركات والتأثيرات.",
+                daily: "المتخصص بيبني واجهات المستخدم، بيحول التصاميم لكود، بيتعامل مع المتصفحات، بيطبق تجربة المستخدم، وبيتأكد من أداء الموقع وتجاوبه مع الأجهزة المختلفة.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات البرمجيات، وكالات التصميم، المتاجر الإلكترونية، وفرق تطوير المنتجات الرقمية والعمل الحر.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بمعالج Core i3 / Ryzen 3 وذاكرة 4GB RAM يكفي لتعلم HTML و CSS و JavaScript.",
+                    "المواصفات الموصى بها: ذاكرة 8GB RAM ومعالج متوسط لتشغيل أدوات البناء الحديثة (Vite/React) بسلاسة.",
+                    "أساسيات المنطق والبرمجة وعقلية تهتم بتفاصيل التصميم وتجربة المستخدم."
+                ],
+                skills: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "UI/UX Basics", "Git & GitHub", "React/Vue/Angular", "أدوات البناء (Vite/Webpack)"],
+                techs: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Vue.js", "Angular", "Tailwind CSS", "Bootstrap", "Git", "Figma"],
+                roadmap: [
+                    { step: "أساسيات HTML و CSS", prereq: "البداية من الصفر" },
+                    { step: "JavaScript الأساسية", prereq: "يتطلب إتقان HTML/CSS" },
+                    { step: "DOM والتفاعل", prereq: "يتطلب أساسيات JS" },
+                    { step: "Git و GitHub", prereq: "تنظيم الكود والمشاريع" },
+                    { step: "APIs و Fetch/AJAX", prereq: "يتطلب JS غير المتزامن" },
+                    { step: "إطار عمل (React/Vue)", prereq: "يتطلب JS + DOM + APIs" },
+                    { step: "إدارة الحالة والاختبار", prereq: "بعد بناء مشاريع بإطار العمل" },
+                    { step: "النشر وتحسين الأداء", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "موقع شخصي تعريفي", desc: "بناء صفحة سيرة ذاتية وأعمال متجاوبة مع الهواتف باستخدام HTML و CSS فقط.", goal: "إتقان هيكلة الصفحات والتنسيق المتجاوب (Flexbox/Grid).", prereq: "لا يتطلب خبرة سابقة سوى أساسيات HTML و CSS." },
+                    { level: "متوسط", badge: "badge-inter", name: "تطبيق إدارة مهام تفاعلي", desc: "تطبيق لإضافة وتصفية وحفظ المهام محلياً أو عبر واجهة برمجية.", goal: "تطبيق منطق JavaScript وإدارة الحالة والتعامل مع الأحداث.", prereq: "يتطلب إتقان أساسيات JavaScript والتعامل مع DOM." },
+                    { level: "متقدم", badge: "badge-adv", name: "واجهة متجر إلكتروني متكامل", desc: "متجر متعدد الصفحات مع سلة مشتريات، بحث وتصفية منتجات، وربط مع API خارجي.", goal: "بناء تطبيق قابل للتوسع باستخدام إطار عمل حديث مثل React.", prereq: "يتطلب إتقان React وإدارة الحالة والتعامل مع REST APIs." }
+                ],
+                ai: "الذكاء الاصطناعي يساعد في توليد كود CSS وتصميم واجهات أسرع، وتحسين تجربة المستخدم بناءً على سلوكه. المتخصص لازم يظل متمكنًا من الأساسيات لأنه هو من يدقق ويوجه الأدوات."
+            },
+            backend: {
+                title: "تطوير الواجهات الخلفية (Backend Development)",
+                category: "هندسة البرمجيات / علوم الحاسوب",
+                hook: "لو داير تعرف الحاجات الحقيقية البتحصل ورا التطبيق، من معالجة الطلبات وحفظ البيانات لحد حماية النظام وتشغيله مع عدد كبير من المستخدمين، فمجال تطوير الخوادم هو المكان البتبدأ منو.",
+                def: "تطوير الخوادم هو الجزء المسؤول عن المنطق الداخلي للتطبيق ومعالجة طلبات المستخدمين، والتعامل مع قواعد البيانات، وإدارة الحسابات والصلاحيات، وبناء الخدمات البتخلي التطبيق يشتغل بصورة صحيحة.",
+                daily: "المتخصص ببني الخدمات والواجهات البرمجية، بيتعامل مع قواعد البيانات، بيطبق منطق النظام، بيحمي البيانات، وبيجهز التطبيق عشان يتعامل مع عدد كبير من المستخدمين والطلبات.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات البرمجيات، البنوك والمؤسسات المالية، شركات الاتصالات، والمنصات الرقمية.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB RAM يكفي لكتابة الأكواد وتشغيل قواعد بيانات خفيفة (SQLite/MySQL).",
+                    "المواصفات الموصى بها: ذاكرة 8GB RAM إلى 16GB RAM عند تشغيل الحاويات (Docker) وقواعد بيانات متعددة معاً.",
+                    "أساسيات المنطق والبرمجة وعقلية تحليلية تحب حل المشكلات."
+                ],
+                skills: ["البرمجة كائنية التوجه", "هياكل البيانات والخوارزميات", "قواعد البيانات", "تصميم واجهات برمجة التطبيقات", "التعامل مع الشبكات", "الأمان"],
+                techs: ["Node.js", "Python", "Java", "C#", "PHP", "SQL", "PostgreSQL", "MongoDB", "Docker", "Git"],
+                roadmap: [
+                    { step: "لغة برمجة أساسية (C#/Python/JS)", prereq: "البداية من الصفر" },
+                    { step: "هياكل البيانات والخوارزميات", prereq: "يتطلب أساسيات البرمجة" },
+                    { step: "قواعد البيانات و SQL", prereq: "أساس حفظ البيانات" },
+                    { step: "بناء REST APIs", prereq: "يتطلب لغة برمجة + قواعد بيانات" },
+                    { step: "المصادقة والأمان (Auth)", prereq: "يتطلب فهم HTTP و APIs" },
+                    { step: "الاختبار (Testing)", prereq: "لضمان استقرار الكود" },
+                    { step: "Docker والحاويات", prereq: "تجهيز بيئة التشغيل" },
+                    { step: "النشر وإدارة الخوادم", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "واجهة برمجية (API) لإدارة المهام", desc: "بناء خدمة خلفية تدعم إضافة وتعديل وحذف المهام وحفظها في قاعدة بيانات.", goal: "فهم دورة الطلب والاستجابة (HTTP) وعمليات CRUD الأساسية.", prereq: "يتطلب أساسيات لغة برمجة خلفية ومبادئ SQL." },
+                    { level: "متوسط", badge: "badge-inter", name: "نظام مدونة بصلاحيات مستخدمين", desc: "نظام خلفي يدعم تسجيل الدخول، تشفير كلمات المرور، وإدارة صلاحيات الكتّاب والقراء.", goal: "تطبيق المصادقة (JWT/Sessions) وتصميم علاقات الجداول.", prereq: "يتطلب إتقان بناء REST APIs وقواعد البيانات العلائقية." },
+                    { level: "متقدم", badge: "badge-adv", name: "نظام خلفي لمتجر إلكتروني", desc: "إدارة المخزون، سلة المشتريات، معالجة الطلبات، وتوثيق الواجهة البرمجية مع Docker.", goal: "بناء معمارية نظيفة قابلة للتوسع ومعالجة المعاملات بأمان.", prereq: "يتطلب خبرة في الأمان، قواعد البيانات المتقدمة، و Docker." }
+                ],
+                ai: "الذكاء الاصطناعي يساعد في اقتراح تحسينات للكود واكتشاف الثغرات، لكن التصميم المعماري للنظام وقرارات الأداء تظل مسؤولية المطور."
+            },
+            algorithms: {
+                title: "الخوارزميات وحل المشكلات (Algorithms & Problem Solving)",
+                category: "علوم الحاسوب / هندسة البرمجيات",
+                hook: "لو داير تبني عقلية برمجية قوية تخليك تحل أعقد المشكلات بكفاءة وسرعة، وتجتاز المقابلات التقنية الكبرى بثقة، فمجال الخوارزميات وهياكل البيانات هو الأساس الذهبي.",
+                def: "الخوارزميات وحل المشكلات هو علم تصميم خطوات منطقية ورياضية دقيقة لمعالجة البيانات وحل المسائل البرمجية بأقل وقت وأقل استهلاك للذاكرة، وهو العمود الفقري لعلوم الحاسوب.",
+                daily: "المتخصص بيحلل المشكلات البرمجية المعقدة، بيختار أنسب هيكل بيانات لتخزين المعلومات، بيقيس كفاءة الحلول (Time & Space Complexity)، وبيحسّن أداء الأنظمة البرمجية.",
+                jobs: "أساسي للعمل في شركات التقنية الكبرى، هندسة الأنظمة عالية الأداء، محركات البحث، التكنولوجيا المالية، وأنظمة الذكاء الاصطناعي.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: أي حاسوب بذاكرة 4GB RAM يعمل بكفاءة تامة؛ هذا المجال يعتمد على التفكير والمنطق لا على مواصفات الجهاز.",
+                    "أساسيات أي لغة برمجة (مثل C++ أو Python أو Java أو C#).",
+                    "مبادئ الرياضيات المنفصلة والمنطق الرياضي."
+                ],
+                skills: ["تحليل التعقيد الزمني والمكاني (Big O)", "هياكل البيانات الخطية وغير الخطية", "الاستدعاء الذاتي (Recursion)", "البرمجة الديناميكية (Dynamic Programming)", "خوارزميات الرسوم البيانية (Graphs)", "التفكير المنطقي"],
+                techs: ["C++", "Python", "Java", "C#", "LeetCode", "Codeforces", "HackerRank", "Git"],
+                roadmap: [
+                    { step: "أساسيات لغة برمجة (C++/Python)", prereq: "البداية من الصفر" },
+                    { step: "تحليل التعقيد (Big O Notation)", prereq: "أساس قياس الكفاءة" },
+                    { step: "المصفوفات والسلاسل النصية", prereq: "يتطلب أساسيات البرمجة" },
+                    { step: "المكدس والطابور والقوائم المترابطة", prereq: "هياكل البيانات الأساسية" },
+                    { step: "الاستدعاء الذاتي والبحث والترتيب", prereq: "يتطلب فهم المصفوفات" },
+                    { step: "الأشجار وجداول التجزئة (Trees & Hash)", prereq: "يتطلب الاستدعاء الذاتي" },
+                    { step: "الرسوم البيانية (Graph Algorithms)", prereq: "يتطلب الأشجار والطوابير" },
+                    { step: "البرمجة الديناميكية (DP)", prereq: "مرحلة متقدمة تتطلب تدريباً مستمراً" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "محرك بحث نصي بسيط", desc: "تطبيق يبحث في ملفات نصية ويعيد أكثر الكلمات تكراراً وترتيب النتائج.", goal: "تطبيق المصفوفات، جداول التجزئة (Hash Maps)، وخوارزميات الترتيب.", prereq: "يتطلب أساسيات لغة برمجة وفهم المصفوفات." },
+                    { level: "متوسط", badge: "badge-inter", name: "نظام إكمال تلقائي للكلمات", desc: "بناء أداة تقترح الكلمات أثناء الكتابة باستخدام بنية الشجرة (Trie).", goal: "فهم هياكل البيانات الشجرية وتحسين سرعة البحث.", prereq: "يتطلب إتقان الاستدعاء الذاتي (Recursion) والأشجار." },
+                    { level: "متقدم", badge: "badge-adv", name: "مُخطط أقصر المسارات على الخريطة", desc: "محاكاة شبكة طرق وحساب أقصر مسار بين نقطتين باستخدام خوارزمية Dijkstra أو A*.", goal: "تطبيق خوارزميات الرسوم البيانية في حل مشكلة واقعية.", prereq: "يتطلب إتقان تمثيل الرسوم البيانية (Graphs) والطوابير ذات الأولوية." }
+                ],
+                ai: "أدوات الذكاء الاصطناعي تساعد في شرح الخوارزميات واقتراح حلول، لكن القدرة على تحليل المشكلة وابتكار خوارزمية فعّالة تظل المهارة الأهم التي تميز المهندس المحترف."
+            },
+            fullstack: {
+                title: "تطوير التطبيقات المتكاملة (Full Stack)",
+                category: "هندسة البرمجيات",
+                hook: "لو داير تكون قادر تبني تطبيق كامل من الصفر، من الواجهة اللي بيشوفها المستخدم لحد الخادم وقاعدة البيانات، فمجال Full Stack بيديك الصورة الكاملة.",
+                def: "تطوير التطبيقات المتكاملة هو الجمع بين مهارات الواجهة الأمامية والخلفية، بحيث يقدر المطور يبني تطبيق ويب كامل ويشرف على جميع أجزائه.",
+                daily: "المتخصص بيشتغل على الواجهة والخادم وقاعدة البيانات، بيربط بينهم، بيحل مشاكل الأداء والتكامل، وبيشارك في اتخاذ القرارات التقنية للمشروع.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في الشركات الناشئة، شركات البرمجيات، وكالات التطوير، والعمل الحر.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 8GB RAM لتشغيل محرر الأكواد والخادم المحلي والمتصفح في نفس الوقت.",
+                    "المواصفات الموصى بها: ذاكرة 16GB RAM ومعالج حديث لبيئات التطوير المتكاملة والحاويات.",
+                    "أساسيات البرمجة وقدرة على التعلم المنظم التدريجي."
+                ],
+                skills: ["HTML/CSS/JS", "إطار عمل أمامي", "لغة خلفية", "قواعد البيانات", "APIs", "Git", "النشر"],
+                techs: ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "Docker", "Git", "AWS/Vercel"],
+                roadmap: [
+                    { step: "أساسيات الواجهة (HTML/CSS/JS)", prereq: "البداية من الصفر" },
+                    { step: "أساسيات الخادم ولغة خلفية", prereq: "يتطلب منطق البرمجة" },
+                    { step: "قواعد البيانات (SQL/NoSQL)", prereq: "أساس تخزين البيانات" },
+                    { step: "ربط الواجهة بالخادم عبر APIs", prereq: "يتطلب إتقان الجزئين الأساسيين" },
+                    { step: "إطار عمل أمامي (React)", prereq: "لتنظيم الواجهات الكبيرة" },
+                    { step: "المصادقة والأمان", prereq: "حماية المستخدمين والبيانات" },
+                    { step: "النشر وتحسين الأداء", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تطبيق ملاحظات متصل بقاعدة بيانات", desc: "تطبيق لحفظ وتعديل الملاحظات بواجهة بسيطة وخادم محلي.", goal: "فهم كيفية اتصال الواجهة الأمامية بالخادم وقاعدة البيانات.", prereq: "يتطلب أساسيات HTML/JS ولغة خلفية بسيطة." },
+                    { level: "متوسط", badge: "badge-inter", name: "منصة مدونة تفاعلية", desc: "منصة لنشر المقالات والتعليقات مع نظام تسجيل دخول وصلاحيات.", goal: "إدارة الجلسات والمصادقة وتنظيم تدفق البيانات بين الطرفين.", prereq: "يتطلب بناء REST APIs وإطار عمل أمامي." },
+                    { level: "متقدم", badge: "badge-adv", name: "منصة تعليمية أو إدارة مشاريع", desc: "نظام متكامل بلوحات تحكم، رفع ملفات، وتنبيهات فورية مع نشر سحابي.", goal: "بناء منتج برمجي متكامل من الفكرة حتى الإطلاق.", prereq: "يتطلب خبرة في الأمان، قواعد البيانات، والنشر." }
+                ],
+                ai: "الذكاء الاصطناعي يساعد في تسريع تطوير الأجزاء المتكررة، لكن الفهم الكامل لدورة التطوير هو اللي يميز المطور المتكامل."
+            },
+            mobile: {
+                title: "تطوير تطبيقات الموبايل (Mobile Development)",
+                category: "هندسة البرمجيات",
+                hook: "لو داير تبني تطبيقات تلفونات بتوصل لملايين المستخدمين، فمجال تطوير الموبايل بيفتح ليك باب كبير.",
+                def: "تطوير تطبيقات الموبايل هو بناء تطبيقات تعمل على أنظمة Android و iOS، سواء بتقنيات أصلية أو إطارات عمل متعددة المنصات.",
+                daily: "المتخصص بيصمم ويطور واجهات التطبيق، بيتعامل مع APIs، بيختبر التطبيق على أجهزة مختلفة، وبيطور تحديثات بناءً على ملاحظات المستخدمين.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التطبيقات، البنوك، شركات الاتصالات، والشركات الناشئة.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 8GB RAM مع استخدام هاتف حقيقي للاختبار عبر USB لتخفيف الحمل على الجهاز.",
+                    "المواصفات الموصى بها: ذاكرة 16GB RAM ومعالج حديث إذا كنت ستشغل محاكيات Android Studio أو Xcode بكثرة.",
+                    "أساسيات البرمجة كائنية التوجه والمنطق."
+                ],
+                skills: ["البرمجة كائنية التوجه", "واجهات المستخدم", "التعامل مع APIs", "قواعد البيانات المحلية", "النشر على المتاجر"],
+                techs: ["Flutter", "React Native", "Swift", "Kotlin", "Dart", "Firebase", "REST APIs", "Git"],
+                roadmap: [
+                    { step: "أساسيات البرمجة و OOP", prereq: "البداية من الصفر" },
+                    { step: "لغة إطار العمل (Dart أو JS)", prereq: "يتطلب أساسيات البرمجة" },
+                    { step: "بناء واجهات المستخدم (Widgets/UI)", prereq: "أساسيات Flutter أو React Native" },
+                    { step: "التنقل وإدارة الحالة", prereq: "يتطلب بناء الواجهات" },
+                    { step: "التعامل مع APIs والإنترنت", prereq: "جلب البيانات الخارجية" },
+                    { step: "التخزين المحلي والإشعارات", prereq: "العمل دون إنترنت" },
+                    { step: "الاختبار والنشر على المتاجر", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تطبيق أذكار أو مهام يومية", desc: "تطبيق بواجهة مرتبة يحفظ البيانات محلياً على الهاتف.", goal: "إتقان تصميم الشاشات والتنقل والتخزين المحلي.", prereq: "يتطلب أساسيات Dart/Flutter أو React Native." },
+                    { level: "متوسط", badge: "badge-inter", name: "تطبيق أخبار أو حالة الطقس", desc: "تطبيق يجلب البيانات الحية من الإنترنت ويعرضها بشكل تفاعلي.", goal: "التعامل مع APIs غير المتزامنة ومعالجة حالات التحميل والأخطاء.", prereq: "يتطلب فهم التنقل وإدارة الحالة." },
+                    { level: "متقدم", badge: "badge-adv", name: "تطبيق متجر أو توصيل طلبات", desc: "تطبيق متكامل مع مصادقة مستخدمين، سلة مشتريات، وخرائط وإشعارات.", goal: "بناء تطبيق إنتاجي متكامل جاهز للنشر.", prereq: "يتطلب إتقان إدارة الحالة المتقدمة وربط الخدمات السحابية." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحسين تجربة المستخدم وتوصيات المحتوى داخل التطبيقات، وبيوفر أدوات لتحليل سلوك المستخدمين."
+            },
+            qa: {
+                title: "اختبار البرمجيات (Software Testing)",
+                category: "هندسة البرمجيات",
+                hook: "أي تطبيق محترم ورا نجاحو فريق اختبار شاطر، فمجال اختبار البرمجيات هو حجر الأساس لضمان جودة أي منتج رقمي.",
+                def: "اختبار البرمجيات هو عملية التحقق من أن التطبيق يعمل كما هو متوقع، واكتشاف الأخطاء قبل وصولها للمستخدم.",
+                daily: "المتخصص بيكتب خطط اختبار، بينفذ اختبارات يدوية وآلية، بيسجل الأخطاء، وبيتعاون مع المطورين لتحسين الجودة.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات البرمجيات، البنوك، شركات التأمين، والمؤسسات التي تعتمد على أنظمة برمجية.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB إلى 8GB RAM يكفي للاختبار اليدوي واختبار APIs.",
+                    "المواصفات الموصى بها: ذاكرة 8GB RAM لتشغيل متصفحات متعددة وأدوات الأتمتة بسلاسة.",
+                    "عقلية تحليلية دقيقة ومعرفة بأساسيات البرمجة والويب."
+                ],
+                skills: ["كتابة حالات الاختبار", "الاختبار اليدوي", "الاختبار الآلي", "تتبع الأخطاء", "أدوات الاختبار"],
+                techs: ["Selenium", "Cypress", "Playwright", "Jira", "Postman", "Appium", "Git"],
+                roadmap: [
+                    { step: "مفاهيم هندسة البرمجيات والاختبار", prereq: "البداية من الصفر" },
+                    { step: "كتابة حالات الاختبار وتقارير الأخطاء", prereq: "أساس الاختبار اليدوي" },
+                    { step: "اختبار واجهات APIs عبر Postman", prereq: "يتطلب فهم HTTP" },
+                    { step: "أساسيات البرمجة (JS أو Python)", prereq: "تمهيد للأتمتة" },
+                    { step: "الاختبار الآلي (Playwright/Selenium)", prereq: "يتطلب أساسيات البرمجة والويب" },
+                    { step: "الدمج مع CI/CD", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "خطة اختبار وتقرير أخطاء", desc: "كتابة حالات اختبار شاملة لتطبيق ويب وتوثيق الأخطاء المكتشفة باحترافية.", goal: "إتقان التفكير النقدي واكتشاف الحالات الحدية (Edge Cases).", prereq: "لا يتطلب خبرة برمجية؛ يكفي فهم أساسيات الاختبار." },
+                    { level: "متوسط", badge: "badge-inter", name: "مجموعة اختبارات API آلية", desc: "فحص واجهات برمجية باستخدام Postman والتحقق من الاستجابات والأمان.", goal: "ضمان سلامة البيانات بين الخادم والواجهة.", prereq: "يتطلب فهم بروتوكول HTTP وصيغة JSON." },
+                    { level: "متقدم", badge: "badge-adv", name: "إطار اختبار آلي متكامل", desc: "أتمتة سيناريوهات الشراء والتسجيل لموقع ويب باستخدام Playwright أو Cypress.", goal: "بناء اختبارات سريعة تعمل تلقائياً مع كل تحديث للكود.", prereq: "يتطلب إتقان أساسيات البرمجة وأدوات أتمتة المتصفح." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في توليد حالات اختبار تلقائيًا واكتشاف الأخطاء المتكررة، لكن الفهم العميق للمنتج هو اللي يوجه الاختبار الفعال."
+            },
+            devops: {
+                title: "DevOps",
+                category: "هندسة البرمجيات / تقنية المعلومات",
+                hook: "لو داير تكون حلقة الوصل بين التطوير والتشغيل، وتخلي النشر أسرع وأكثر أمانًا، فمجال DevOps هو مكانك.",
+                def: "DevOps هو نهج يجمع بين التطوير والتشغيل لتحسين سرعة التسليم وجودة البرمجيات من خلال الأتمتة والتعاون.",
+                daily: "المتخصص بيبني خطوط أنابيب النشر الآلي، بيدير البنية التحتية، بيراقب الأنظمة، وبيضمن استقرار البيئات المختلفة.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات البرمجيات الكبيرة، البنوك، شركات الاتصالات، والمنصات السحابية.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 8GB RAM لتشغيل نظام Linux افتراضي أو Docker.",
+                    "المواصفات الموصى بها: ذاكرة 16GB RAM لتشغيل عناقيد Kubernetes محلية وحاويات متعددة.",
+                    "أساسيات الشبكات وأنظمة التشغيل ومعرفة بالبرمجة والسكربتات."
+                ],
+                skills: ["أنظمة التشغيل", "الشبكات", "الأتمتة", "الحاويات", "CI/CD", "المراقبة"],
+                techs: ["Docker", "Kubernetes", "Jenkins", "GitLab CI", "Terraform", "Ansible", "Linux", "AWS", "Prometheus"],
+                roadmap: [
+                    { step: "أساسيات Linux وسطر الأوامر", prereq: "البداية من الصفر" },
+                    { step: "الشبكات و Git", prereq: "أساس البنية التحتية" },
+                    { step: "البرمجة النصية (Bash/Python)", prereq: "يتطلب Linux" },
+                    { step: "الحاويات (Docker)", prereq: "يتطلب Linux والشبكات" },
+                    { step: "خطوط النشر (CI/CD)", prereq: "يتطلب Git و Docker" },
+                    { step: "تنسيق الحاويات (Kubernetes)", prereq: "يتطلب إتقان Docker" },
+                    { step: "البنية التحتية ككود والمراقبة", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تعبئة تطبيق في Docker", desc: "كتابة Dockerfile لتشغيل تطبيق ويب وقاعدة بيانات في بيئة معزولة.", goal: "فهم الحاويات وحل مشكلة اختلاف بيئات التشغيل.", prereq: "يتطلب أساسيات Linux وسطر الأوامر." },
+                    { level: "متوسط", badge: "badge-inter", name: "خط نشر آلي (CI/CD Pipeline)", desc: "إعداد GitHub Actions لاختبار الكود وبناء الصورة ونشرها تلقائياً عند التحديث.", goal: "أتمتة دورة تسليم البرمجيات وتقليل الأخطاء البشرية.", prereq: "يتطلب إتقان Git و Docker." },
+                    { level: "متقدم", badge: "badge-adv", name: "بنية سحابية قابلة للتوسع مع مراقبة", desc: "نشر تطبيق على Kubernetes مع لوحة مراقبة للأداء والتنبيهات.", goal: "إدارة أنظمة إنتاجية عالية الاعتمادية.", prereq: "يتطلب خبرة في الشبكات، الحاويات، وأساسيات السحابة." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في مراقبة الأنظمة واكتشاف الأعطال قبل حدوثها، وتحسين استهلاك الموارد."
+            },
+            cybersecurity: {
+                title: "الأمن السيبراني (Cybersecurity)",
+                category: "تقنية المعلومات / علوم الحاسوب",
+                hook: "لو داير تحمي بيانات ومعلومات المؤسسات من الهجمات، وتكون خط الدفاع الأول، فمجال الأمن السيبراني هو المكان.",
+                def: "الأمن السيبراني هو حماية الأنظمة والشبكات والبيانات من الهجمات الإلكترونية والوصول غير المصرح به.",
+                daily: "المتخصص بيراقب الشبكات، بيحلل التهديدات، بيسد الثغرات، وبيضع سياسات أمنية لحماية المعلومات.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في البنوك، المؤسسات الحكومية، شركات الاتصالات، وشركات الأمن السيبراني.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 8GB RAM لتشغيل مختبر افتراضي واحد (مثل Kali Linux).",
+                    "المواصفات الموصى بها: ذاكرة 16GB RAM لتشغيل عدة أنظمة افتراضية معاً لمحاكاة الهجوم والدفاع.",
+                    "أساسيات الشبكات وأنظمة التشغيل واهتمام بأمن المعلومات."
+                ],
+                skills: ["الشبكات", "أنظمة التشغيل", "تحليل التهديدات", "الاختبار الأخلاقي", "إدارة المخاطر"],
+                techs: ["Wireshark", "Nmap", "Metasploit", "Burp Suite", "Kali Linux", "Splunk", "Firewalls"],
+                roadmap: [
+                    { step: "أساسيات الشبكات (TCP/IP)", prereq: "البداية الأساسية" },
+                    { step: "أنظمة التشغيل (Linux & Windows)", prereq: "فهم بنية الأنظمة" },
+                    { step: "أساسيات البرمجة والويب", prereq: "لفهم الثغرات البرمجية" },
+                    { step: "مبادئ الأمن السيبراني والتشفير", prereq: "يتطلب الشبكات والأنظمة" },
+                    { step: "اختبار الاختراق أو الدفاع (SOC)", prereq: "تحديد المسار التخصصي" },
+                    { step: "الاستجابة للحوادث والأمن السحابي", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تحليل حركة الشبكة", desc: "استخدام Wireshark و Nmap لفحص شبكة محلية واكتشاف المنافذ والبروتوكولات.", goal: "فهم كيفية انتقال البيانات واكتشاف الأنشطة غير المعتادة.", prereq: "يتطلب أساسيات الشبكات وبروتوكول TCP/IP." },
+                    { level: "متوسط", badge: "badge-inter", name: "فحص ثغرات تطبيق ويب تجريبي", desc: "اختبار تطبيق مصمم للتدريب (مثل DVWA) واكتشاف ثغرات مثل XSS و SQLi.", goal: "فهم كيفية عمل الثغرات وكيفية ترقيعها برمجياً.", prereq: "يتطلب أساسيات الويب وأنظمة Linux." },
+                    { level: "متقدم", badge: "badge-adv", name: "مختبر مراقبة واستجابة للحوادث", desc: "بناء بيئة مراقبة سجلات (SIEM) لاكتشاف محاولات الاختراق وتوثيقها.", goal: "محاكاة عمل فرق الحماية الأمنية (Blue Team).", prereq: "يتطلب خبرة في إدارة الأنظمة، الشبكات، وتحليل السجلات." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في اكتشاف الهجمات والتهديدات بشكل أسرع، لكن المهاجمين أيضًا بيستخدموه، فالمجال بيتطور بسرعة."
+            },
+            database: {
+                title: "تطوير قواعد البيانات (Database Development)",
+                category: "تقنية المعلومات / نظم المعلومات",
+                hook: "البيانات هي أهم أصل في أي مؤسسة، وقواعد البيانات هي الوعاء اللي بيحفظها وينظمها.",
+                def: "تطوير قواعد البيانات هو تصميم وبناء وإدارة قواعد البيانات التي تخزن بيانات التطبيقات والمؤسسات.",
+                daily: "المتخصص بيصمم قواعد بيانات، بيكتب استعلامات، بيعمل نسخ احتياطية، وبيحسن أداء قواعد البيانات.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في البنوك، شركات البرمجيات، المؤسسات الحكومية، وشركات البيانات.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB RAM يكفي لتشغيل MySQL أو PostgreSQL أو SQLite.",
+                    "المواصفات الموصى بها: ذاكرة 8GB RAM عند التعامل مع قواعد بيانات مؤسسية كبيرة مثل Oracle أو SQL Server.",
+                    "فهم جيد للمنطق وأساسيات البرمجة."
+                ],
+                skills: ["SQL", "تصميم قواعد البيانات", "تحسين الأداء", "الأمان", "النسخ الاحتياطي"],
+                techs: ["MySQL", "PostgreSQL", "Oracle", "SQL Server", "MongoDB", "Redis"],
+                roadmap: [
+                    { step: "نمذجة البيانات (ERD) والتطبيع", prereq: "البداية من الصفر" },
+                    { step: "أساسيات لغة SQL", prereq: "يتطلب فهم الجداول والعلاقات" },
+                    { step: "الاستعلامات المتقدمة والإجراءات المخزنة", prereq: "يتطلب أساسيات SQL" },
+                    { step: "الفهارس وتحسين الأداء", prereq: "تسريع الاستعلامات الكبيرة" },
+                    { step: "النسخ الاحتياطي والأمان والصلاحيات", prereq: "حماية البيانات" },
+                    { step: "قواعد البيانات غير العلائقية (NoSQL)", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "قاعدة بيانات مكتبة أو عيادة", desc: "رسم مخطط ERD وبناء الجداول والعلاقات والاستعلامات الأساسية.", goal: "إتقان تصميم الجداول ومنع تكرار البيانات (Normalization).", prereq: "لا يتطلب خبرة سابقة سوى مبادئ الجداول." },
+                    { level: "متوسط", badge: "badge-inter", name: "قاعدة بيانات متجر إلكتروني", desc: "تصميم قاعدة بيانات متكاملة مع استعلامات تقارير المبيعات والمخزون.", goal: "كتابة استعلامات معقدة (Joins & Aggregations) وإجراءات مخزنة.", prereq: "يتطلب إتقان SQL الأساسية والعلاقات." },
+                    { level: "متقدم", badge: "badge-adv", name: "تحسين أداء ونسخ احتياطي لنظام ضخم", desc: "محاكاة ملايين السجلات وتحسين سرعة البحث بالفهارس وإعداد خطة استعادة.", goal: "ضمان سرعة وأمان البيانات في بيئات العمل الحقيقية.", prereq: "يتطلب خبرة في الفهارس، خطط التنفيذ، وإدارة الصلاحيات." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحسين الاستعلامات واكتشاف الاختناقات، لكن التصميم الصحيح يظل أساسي."
+            },
+            networking: {
+                title: "الشبكات (Networking)",
+                category: "تقنية المعلومات",
+                hook: "كل الأجهزة اللي بنستخدمها متصلة بشبكة، وفهم الشبكات هو مفتاح فهم كيف يشتغل العالم الرقمي.",
+                def: "الشبكات هي مجال يهتم بتصميم وتركيب وإدارة شبكات الحاسوب التي تربط الأجهزة والمؤسسات بالإنترنت.",
+                daily: "المتخصص بيركب أجهزة شبكة، بيعد إعدادات الراوتر والسويتش، بيحل مشاكل الاتصال، وبيراقب أمان الشبكة.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات الاتصالات، البنوك، المؤسسات الحكومية، وشركات تكنولوجيا المعلومات.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB إلى 8GB RAM يكفي لتشغيل برنامج المحاكاة Cisco Packet Tracer.",
+                    "المواصفات الموصى بها: ذاكرة 16GB RAM إذا كنت ستستخدم محاكيات ثقيلة مثل GNS3 أو EVE-NG.",
+                    "أساسيات أنظمة التشغيل واهتمام بالبنية التحتية."
+                ],
+                skills: ["بروتوكولات الشبكة", "إعداد الراوترات", "تحليل المشاكل", "أمن الشبكات"],
+                techs: ["Cisco", "Wireshark", "TCP/IP", "VPN", "Firewalls", "DNS", "DHCP"],
+                roadmap: [
+                    { step: "مبادئ الشبكات ونموذج OSI", prereq: "البداية من الصفر" },
+                    { step: "عناوين IP والتقسيم الشبكي (Subnetting)", prereq: "أساس عنونة الأجهزة" },
+                    { step: "التبديل والتوجيه (Switching & Routing)", prereq: "يتطلب فهم IP" },
+                    { step: "خدمات الشبكة (DHCP, DNS, NAT)", prereq: "تشغيل الشبكات المحلية" },
+                    { step: "أمن الشبكات و VPN والجدران النارية", prereq: "يتطلب التوجيه والتبديل" },
+                    { step: "الشبكات السحابية والأتمتة", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "محاكاة شبكة مكتب صغير", desc: "ربط مجموعة حواسيب وطابعات عبر سويتش وراوتر وتوزيع العناوين تلقائياً.", goal: "فهم العنونة (IP/DHCP) واختبار الاتصال الأساسي.", prereq: "يتطلب أساسيات عناوين IP واستخدام Packet Tracer." },
+                    { level: "متوسط", badge: "badge-inter", name: "تقسيم شبكة شركة (VLANs)", desc: "فصل أقسام الشركة (المالية، الإدارة، الضيوف) وتأمين الاتصال بينها.", goal: "تحسين أمان وأداء الشبكات المحلية.", prereq: "يتطلب إتقان أساسيات التبديل والتوجيه." },
+                    { level: "متقدم", badge: "badge-adv", name: "ربط فروع مؤسسة عبر VPN", desc: "تصميم شبكة متعددة الفروع مع توجيه ديناميكي ونفق اتصال مشفر.", goal: "بناء بنية شبكية متكاملة وعالية الاعتمادية.", prereq: "يتطلب خبرة في بروتوكولات التوجيه وأمن الشبكات." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في إدارة الشبكات واكتشاف الأعطال تلقائيًا، وتحسين توزيع الحمل."
+            },
+            cloud: {
+                title: "الحوسبة السحابية (Cloud Computing)",
+                category: "تقنية المعلومات",
+                hook: "كل التطبيقات والخدمات اللي بتستخدمها يوميًا تقريبًا شغالة على السحابة. لو داير تكون جزء من البنية التحتية للمستقبل، فمجال الحوسبة السحابية هو المكان.",
+                def: "الحوسبة السحابية هي تقديم خدمات الحوسبة (سيرفرات، تخزين، قواعد بيانات، شبكات) عبر الإنترنت بدل الاعتماد على أجهزة محلية.",
+                daily: "المتخصص بيصمم وينشر البنية التحتية السحابية، بيدير الخدمات السحابية، بيراقب التكلفة والأداء، وبيضمن أمن البيانات.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات البرمجيات، المؤسسات المالية، شركات الاتصالات، ومزودو الخدمات السحابية.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB إلى 8GB RAM يكفي لأن أغلب العمل يتم عبر المتصفح على منصات السحابة.",
+                    "المواصفات الموصى بها: ذاكرة 8GB إلى 16GB RAM لتشغيل Docker وأدوات سطر الأوامر محلياً.",
+                    "أساسيات الشبكات وأنظمة التشغيل (Linux)."
+                ],
+                skills: ["أنظمة التشغيل", "الشبكات", "الأتمتة", "الأمان السحابي", "إدارة التكلفة"],
+                techs: ["AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "Terraform", "Linux"],
+                roadmap: [
+                    { step: "أساسيات الشبكات وأنظمة Linux", prereq: "متطلب أساسي قبل السحابة" },
+                    { step: "مفاهيم الحوسبة السحابية (IaaS/PaaS)", prereq: "البداية السحابية" },
+                    { step: "خدمات الحوسبة والتخزين (EC2/VM & S3)", prereq: "يتطلب Linux والشبكات" },
+                    { step: "إدارة الهوية والصلاحيات (IAM)", prereq: "أساس الأمان السحابي" },
+                    { step: "الحاويات على السحابة", prereq: "يتطلب أساسيات Docker" },
+                    { step: "البنية التحتية ككود (Terraform)", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "استضافة موقع وخادم سحابي", desc: "إنشاء خادم افتراضي (VM) وتخزين سحابي ونشر صفحة ويب بسيطة.", goal: "التعرف على لوحة التحكم السحابية وإعدادات الشبكة الأساسية.", prereq: "يتطلب أساسيات الشبكات ونظام Linux." },
+                    { level: "متوسط", badge: "badge-inter", name: "نشر تطبيق متكامل مع قاعدة بيانات", desc: "ربط خادم تطبيقات بقاعدة بيانات مُدارة مع إعداد النسخ الاحتياطي والصلاحيات.", goal: "تطبيق معايير الأمان وإدارة الموارد السحابية.", prereq: "يتطلب فهم IAM وقواعد البيانات." },
+                    { level: "متقدم", badge: "badge-adv", name: "بنية سحابية مؤتمتة بـ Terraform", desc: "بناء شبكة سحابية وخوادم قابلة للتوسع التلقائي باستخدام الكود.", goal: "أتمتة البنية التحتية وتقليل التكلفة التشغيلية.", prereq: "يتطلب خبرة في الخدمات السحابية وأدوات IaC." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحسين استهلاك الموارد السحابية والتنبؤ بالاحتياجات، لكن المعرفة المعمارية تظل أساسية."
+            },
+            sysadmin: {
+                title: "إدارة الأنظمة (Systems Administration)",
+                category: "تقنية المعلومات",
+                hook: "لو داير تكون المسؤول عن تشغيل وصيانة الأنظمة والسيرفرات، فمجال إدارة الأنظمة هو المسار.",
+                def: "إدارة الأنظمة هي مسؤولية تشغيل وصيانة أنظمة التشغيل والسيرفرات والخدمات التي تعتمد عليها المؤسسة.",
+                daily: "المتخصص بيدير السيرفرات، بيعمل تحديثات أمنية، بيراقب الأداء، وبيحل مشاكل التشغيل.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في البنوك، المؤسسات الحكومية، شركات الاتصالات، ومراكز البيانات.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 8GB RAM لتشغيل خادم افتراضي واحد للتدريب.",
+                    "المواصفات الموصى بها: ذاكرة 16GB RAM لتشغيل خادم Windows Server مع عدة أجهزة عميلة افتراضية.",
+                    "معرفة بأنظمة التشغيل وأساسيات الشبكات."
+                ],
+                skills: ["Linux", "Windows Server", "الشبكات", "الأمان", "الأتمتة"],
+                techs: ["Linux", "Windows Server", "Bash", "PowerShell", "Active Directory", "VMware", "Nagios"],
+                roadmap: [
+                    { step: "إدارة أنظمة Linux", prereq: "البداية من الصفر" },
+                    { step: "إدارة Windows Server", prereq: "فهم بيئات المؤسسات" },
+                    { step: "الشبكات وخدمات DNS/DHCP", prereq: "ربط الخوادم والأجهزة" },
+                    { step: "إدارة المستخدمين (Active Directory)", prereq: "يتطلب Windows Server" },
+                    { step: "الأتمتة (Bash & PowerShell)", prereq: "تسريع المهام المتكررة" },
+                    { step: "المراقبة والأمان والنسخ الاحتياطي", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "إعداد خادم ويب وملفات على Linux", desc: "تثبيت وتأمين خادم Nginx/Apache وإدارة صلاحيات المستخدمين.", goal: "إتقان سطر الأوامر وإدارة الخدمات والصلاحيات.", prereq: "يتطلب أساسيات Linux." },
+                    { level: "متوسط", badge: "badge-inter", name: "بيئة عمل مؤسسية بـ Active Directory", desc: "إعداد نطاق (Domain) وإضافة مستخدمين وتطبيق سياسات الأمان (Group Policy).", goal: "فهم كيفية إدارة أجهزة وموظفي الشركات.", prereq: "يتطلب أساسيات Windows Server والشبكات." },
+                    { level: "متقدم", badge: "badge-adv", name: "نظام مراقبة ونسخ احتياطي آلي", desc: "ربط عدة خوادم بنظام مراقبة مع سكربتات نسخ احتياطي مجدولة.", goal: "ضمان استمرارية العمل واكتشاف الأعطال مبكراً.", prereq: "يتطلب خبرة في الأتمتة وإدارة الخوادم." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في المراقبة الاستباقية واكتشاف المشاكل، لكن الإدارة اليدوية تظل مطلوبة."
+            },
+            itsupport: {
+                title: "الدعم الفني (Technical Support)",
+                category: "تقنية المعلومات",
+                hook: "لو بتحب تساعد الناس وتحل مشاكلهم التقنية، فمجال الدعم الفني هو البداية المثالية لدخول قطاع التقنية.",
+                def: "الدعم الفني هو تقديم المساعدة للمستخدمين في حل المشاكل التقنية المتعلقة بالأجهزة والبرامج والشبكات.",
+                daily: "المتخصص بيستقبل المشاكل، بيحلها عن بعد أو حضوريًا، بيسجل الحلول، وبيرشد المستخدمين.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات تكنولوجيا المعلومات، مراكز الاتصال، والمؤسسات التي تقدم خدمات تقنية.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب اقتصادي بذاكرة 4GB RAM يكفي تماماً لتعلم أساسيات الدعم الفني وأنظمة التشغيل.",
+                    "مهارات تواصل جيدة وصبر في التعامل مع المستخدمين.",
+                    "أساسيات التعامل مع مكونات الحاسوب والبرامج."
+                ],
+                skills: ["حل المشاكل", "مهارات التواصل", "أساسيات الشبكات", "أنظمة التشغيل"],
+                techs: ["Windows", "Linux", "TeamViewer", "Zendesk", "Jira", "AnyDesk"],
+                roadmap: [
+                    { step: "أساسيات مكونات الحاسوب (Hardware)", prereq: "البداية من الصفر" },
+                    { step: "إدارة وتثبيت أنظمة Windows و Linux", prereq: "فهم أنظمة التشغيل" },
+                    { step: "أساسيات الشبكات والاتصال", prereq: "حل مشاكل الإنترنت" },
+                    { step: "أدوات الدعم عن بُعد والتذاكر", prereq: "تنظيم العمل" },
+                    { step: "أساسيات أمن المعلومات وحماية الأجهزة", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "دليل استكشاف الأخطاء الشائعة", desc: "إعداد دليل مصور لحل 15 مشكلة شائعة في أنظمة التشغيل والطابعات والإنترنت.", goal: "تنظيم خطوات التشخيص المنهجي وتبسيط الشرح للمستخدمين.", prereq: "لا يتطلب خبرة سابقة." },
+                    { level: "متوسط", badge: "badge-inter", name: "محاكاة نظام تذاكر الدعم (Helpdesk)", desc: "إعداد نظام تذاكر مجاني وتصنيف المشاكل حسب الأولوية وتوثيق حلولها.", goal: "فهم دورة حياة البلاغ التقني ومؤشرات الأداء (SLA).", prereq: "يتطلب أساسيات أنظمة التشغيل والشبكات." },
+                    { level: "متقدم", badge: "badge-adv", name: "بناء قاعدة معرفة وأتمتة التجهيز", desc: "إنشاء قاعدة معرفة داخلية مع سكربتات لتجهيز أجهزة الموظفين الجدد تلقائياً.", goal: "رفع كفاءة فريق الدعم وتقليل وقت حل المشكلات المتكررة.", prereq: "يتطلب خبرة في إدارة الأنظمة وأدوات الدعم." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تقديم دعم أولي تلقائي، لكن التواصل البشري يظل مهمًا في الحالات المعقدة."
+            },
+            dataanalysis: {
+                title: "تحليل البيانات (Data Analysis)",
+                category: "نظم المعلومات",
+                hook: "في بيانات كتير حوالينا بس القليل اللي يعرف يستخرج منها قرارات، فمجال تحليل البيانات بيديك القدرة تحول الأرقام لحكايات.",
+                def: "تحليل البيانات هو استخراج رؤى وقرارات من البيانات باستخدام أدوات إحصائية وبرمجية.",
+                daily: "المتخصص بيجمع وينظف البيانات، بيحللها، بيبني تقارير ولوحات معلومات، وبيقدم توصيات لاتخاذ القرار.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في البنوك، شركات التسويق، شركات الاتصالات، والمؤسسات الحكومية.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB إلى 8GB RAM يكفي لتعلم Excel و SQL و Python.",
+                    "المواصفات الموصى بها: ذاكرة 8GB RAM (يفضل نظام Windows لتشغيل Power BI Desktop مباشرة).",
+                    "أساسيات الإحصاء ومهارات تحليلية."
+                ],
+                skills: ["الإحصاء", "تنظيف البيانات", "تصور البيانات", "SQL", "Excel المتقدم"],
+                techs: ["Excel", "SQL", "Python", "Power BI", "Tableau", "Pandas", "Google Analytics"],
+                roadmap: [
+                    { step: "Excel المتقدم والجداول المحورية", prereq: "البداية من الصفر" },
+                    { step: "أساسيات الإحصاء الوصفي", prereq: "لفهم الأرقام والاتجاهات" },
+                    { step: "لغة SQL لاستخراج البيانات", prereq: "التعامل مع قواعد البيانات" },
+                    { step: "أدوات التصور (Power BI أو Tableau)", prereq: "يتطلب Excel و SQL" },
+                    { step: "Python لتحليل البيانات (Pandas)", prereq: "للتعامل مع البيانات الكبيرة" },
+                    { step: "بناء ملف أعمال ومشاريع متكاملة", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تحليل بيانات مبيعات متجر", desc: "تنظيف ملف مبيعات باستخدام Excel واستخراج أكثر المنتجات مبيعاً ومواسم الذروة.", goal: "إتقان تنظيف البيانات والدوال التحليلية والرسوم البيانية.", prereq: "لا يتطلب خبرة برمجية؛ يكفي أساسيات Excel." },
+                    { level: "متوسط", badge: "badge-inter", name: "لوحة معلومات تفاعلية (Dashboard)", desc: "ربط قاعدة بيانات بـ Power BI وبناء لوحة مؤشرات أداء للإدارة.", goal: "تحويل البيانات الخام إلى تقارير بصرية واضحة تدعم القرار.", prereq: "يتطلب إتقان SQL وأساسيات تصور البيانات." },
+                    { level: "متقدم", badge: "badge-adv", name: "تحليل سلوك العملاء باستخدام Python", desc: "تحليل بيانات ضخمة باستخدام Pandas واكتشاف أسباب تسرب العملاء.", goal: "دمج التحليل الإحصائي مع البرمجة لتقديم توصيات استراتيجية.", prereq: "يتطلب إتقان Python ومكتبة Pandas ومبادئ الإحصاء." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحليل البيانات وتوليد التقارير تلقائيًا، لكن تفسير النتائج واتخاذ القرار يظل بشريًا."
+            },
+            businessanalysis: {
+                title: "تحليل الأعمال (Business Analysis)",
+                category: "نظم المعلومات",
+                hook: "لو بتحب تفهم المشاكل من جذورها وتربط بين احتياجات العمل والحلول التقنية، فمجال تحليل الأعمال هو مكانك.",
+                def: "تحليل الأعمال هو فهم احتياجات المؤسسة وتحويلها لمتطلبات واضحة تمكن الفرق التقنية من بناء حلول مناسبة.",
+                daily: "المتخصص بيجتمع مع أصحاب المصلحة، بيوثق المتطلبات، بيحلل العمليات، وبيتابع تنفيذ الحلول.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في البنوك، شركات البرمجيات، المؤسسات الحكومية، وشركات الاستشارات.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب مكتبي قياسي بذاكرة 4GB RAM يكفي تماماً؛ هذا المجال يعتمد على أدوات التوثيق والنمذجة السحابية ولا يتطلب مواصفات عالية.",
+                    "مهارات تواصل وتحليل وكتابة منظمة.",
+                    "فهم عام لكيفية عمل التطبيقات والأنظمة التقنية."
+                ],
+                skills: ["تحليل المتطلبات", "التوثيق", "التواصل", "تحليل العمليات", "إدارة التغيير"],
+                techs: ["Jira", "Confluence", "Visio", "Excel", "SQL", "BPMN", "Figma"],
+                roadmap: [
+                    { step: "مفاهيم تحليل الأعمال ودورة حياة المشروع", prereq: "البداية من الصفر" },
+                    { step: "تقنيات جمع المتطلبات والمقابلات", prereq: "مهارات التواصل" },
+                    { step: "كتابة المتطلبات (BRD / User Stories)", prereq: "أساس التوثيق" },
+                    { step: "نمذجة العمليات (BPMN)", prereq: "تحليل سير العمل" },
+                    { step: "أساسيات SQL والنماذج الأولية (Wireframes)", prereq: "التواصل مع الفريق التقني" },
+                    { step: "إدارة التغيير وقبول المستخدم (UAT)", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "كتابة قصص مستخدم (User Stories)", desc: "تحليل فكرة تطبيق توصيل وكتابة متطلبات الميزات الأساسية ومعايير القبول.", goal: "تعلم صياغة احتياجات المستخدم بلغة واضحة للمبرمجين.", prereq: "لا يتطلب خبرة تقنية مسبقة." },
+                    { level: "متوسط", badge: "badge-inter", name: "رسم خريطة عمليات لمؤسسة", desc: "تحليل عملية تسجيل الطلاب أو المبيعات الحالية واقتراح مسار رقمي محسّن.", goal: "إتقان نمذجة العمليات (BPMN) واكتشاف نقاط الهدر.", prereq: "يتطلب فهم أساسيات تحليل العمليات." },
+                    { level: "متقدم", badge: "badge-adv", name: "وثيقة متطلبات متكاملة (BRD) ونموذج أولي", desc: "إعداد دراسة متكاملة لنظام مؤسسي تشمل المتطلبات، المخططات، والواجهات المبدئية.", goal: "قيادة مرحلة التحليل لمشروع برمجي متكامل.", prereq: "يتطلب إتقان التوثيق، النمذجة، وأساسيات تصميم النماذج الأولية." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحليل ملاحظات العملاء واستخراج المتطلبات، لكن التواصل البشري يظل جوهر المجال."
+            },
+            systemsanalysis: {
+                title: "تحليل النظم (Systems Analysis)",
+                category: "نظم المعلومات",
+                hook: "لو داير تفهم كيف الأنظمة بتترابط وتصمم حلول متكاملة، فمجال تحليل النظم هو المسار.",
+                def: "تحليل النظم هو دراسة الأنظمة القائمة وتصميم أنظمة جديدة تلبي احتياجات المؤسسة بكفاءة.",
+                daily: "المتخصص بيحلل النظم الحالية، بيحدد نقاط الضعف، بيصمم حلولًا، وبيتابع تنفيذها.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في البنوك، شركات البرمجيات، المؤسسات الحكومية، وشركات الاستشارات.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB إلى 8GB RAM يكفي لتشغيل أدوات النمذجة وقواعد البيانات.",
+                    "فهم أساسيات هندسة البرمجيات وقواعد البيانات.",
+                    "مهارات تحليلية ومنطقية."
+                ],
+                skills: ["تحليل النظم", "نمذجة العمليات", "قواعد البيانات", "التوثيق"],
+                techs: ["UML", "Visio", "Draw.io", "SQL", "BPMN", "Jira"],
+                roadmap: [
+                    { step: "مفاهيم النظم ودورة حياة التطوير (SDLC)", prereq: "البداية من الصفر" },
+                    { step: "تحليل المتطلبات الوظيفية وغير الوظيفية", prereq: "أساس التحليل" },
+                    { step: "النمذجة باستخدام UML (Use Case, Sequence)", prereq: "يتطلب فهم المتطلبات" },
+                    { step: "تصميم قواعد البيانات وتدفق البيانات", prereq: "أساسيات SQL" },
+                    { step: "تصميم واجهات النظام والتكامل", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "مخطط حالات الاستخدام (Use Case)", desc: "تحديد أدوار المستخدمين ووظائف نظام حجز مواعيد طبية.", goal: "فهم حدود النظام وتفاعل المستخدمين معه.", prereq: "لا يتطلب خبرة برمجية." },
+                    { level: "متوسط", badge: "badge-inter", name: "تحليل وتصميم نظام إدارة مخزون", desc: "إعداد مخططات UML وتصميم هيكل قاعدة البيانات للنظام.", goal: "الربط بين متطلبات العمل والتصميم التقني.", prereq: "يتطلب إتقان مخططات UML ومبادئ قواعد البيانات." },
+                    { level: "متقدم", badge: "badge-adv", name: "وثيقة مواصفات نظام متكامل (SRS)", desc: "تحليل نظام متكامل مع مخططات التتابع (Sequence) وتكامل الواجهات البرمجية.", goal: "إنتاج مرجع هندسي جاهز للتنفيذ من قبل فريق التطوير.", prereq: "يتطلب خبرة شاملة في النمذجة، قواعد البيانات، وهندسة المتطلبات." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحليل الأنظمة واكتشاف الاختناقات، لكن الفهم الشامل للنظام يظل أساسيًا."
+            },
+            erp: {
+                title: "تخطيط موارد المؤسسات (ERP)",
+                category: "نظم المعلومات",
+                hook: "لو داير تشتغل على أنظمة بتدير كل شيء في المؤسسة من المالية للموارد البشرية للمخزون، فمجال ERP هو المكان.",
+                def: "تخطيط موارد المؤسسات هو أنظمة متكاملة تدير العمليات الأساسية للمؤسسة في نظام واحد.",
+                daily: "المتخصص بيفهم احتياجات المؤسسة، بيعد نظام ERP، بيدرب المستخدمين، وبيحل المشاكل التشغيلية.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في الشركات الكبيرة، المصانع، شركات التوزيع، ومؤسسات الخدمات.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 4GB إلى 8GB RAM يكفي للعمل على الأنظمة السحابية (مثل Odoo Online).",
+                    "المواصفات الموصى بها: ذاكرة 8GB إلى 16GB RAM إذا كنت ستثبت خادم Odoo محلياً للتطوير والتخصيص.",
+                    "فهم عمليات الأعمال (المحاسبة، المخزون، المبيعات) وأساسيات التقنية."
+                ],
+                skills: ["فهم عمليات الأعمال", "تحليل المتطلبات", "إدارة التغيير", "التدريب"],
+                techs: ["SAP", "Oracle ERP", "Microsoft Dynamics", "Odoo", "SQL", "Python"],
+                roadmap: [
+                    { step: "فهم عمليات الأعمال الأساسية (مالية/مخزون)", prereq: "البداية من الصفر" },
+                    { step: "مقدمة في أنظمة ERP ووحداتها", prereq: "أساس المجال" },
+                    { step: "التدريب العملي على نظام مفتوح (Odoo)", prereq: "تطبيق الإعدادات" },
+                    { step: "تحليل الفجوات (Gap Analysis) والتخصيص", prereq: "يتطلب فهم العمليات والنظام" },
+                    { step: "ترحيل البيانات وتدريب المستخدمين", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تهيئة دورة مبيعات ومخزون على Odoo", desc: "إعداد شركة تجريبية وإدارة المنتجات والفواتير والمخزون.", goal: "فهم كيف تترابط الأقسام المختلفة في نظام واحد.", prereq: "لا يتطلب خبرة برمجية." },
+                    { level: "متوسط", badge: "badge-inter", name: "دراسة تطبيق ERP لمؤسسة صغيرة", desc: "تحليل احتياجات مؤسسة وتحديد الوحدات المناسبة وخطة ترحيل البيانات.", goal: "ممارسة دور مستشار ERP الوظيفي.", prereq: "يتطلب فهم وحدات النظام وتحليل الأعمال." },
+                    { level: "متقدم", badge: "badge-adv", name: "تخصيص وحدة برمجية في Odoo", desc: "تعديل حقول أو تقارير مخصصة باستخدام Python و XML.", goal: "الجمع بين الفهم الوظيفي والتخصيص التقني.", prereq: "يتطلب إتقان أساسيات Python و XML وبنية Odoo." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحسين تخطيط الموارد والتنبؤ بالطلب، لكن فهم العمليات يظل أساسيًا."
+            },
+            itpm: {
+                title: "إدارة مشاريع تقنية المعلومات (IT Project Management)",
+                category: "نظم المعلومات",
+                hook: "لو بتحب تنظم وتدير وتوصل المشاريع لبر الأمان، فمجال إدارة مشاريع تقنية المعلومات هو مسارك.",
+                def: "إدارة مشاريع تقنية المعلومات هي تخطيط وتنفيذ ومتابعة المشاريع التقنية لضمان تسليمها في الوقت والميزانية المحددة.",
+                daily: "المتخصص بيخطط للمشروع، بيوزع المهام، بيتابع التقدم، وبيتعامل مع المخاطر والتحديات.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات البرمجيات، البنوك، المؤسسات الحكومية، وشركات الاستشارات.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: أي حاسوب بذاكرة 4GB RAM يكفي تماماً؛ أدوات الإدارة (Jira, Trello, Asana) تعمل عبر المتصفح ولا تحتاج مواصفات مرتفعة.",
+                    "مهارات تنظيمية وقيادية وتواصل فعّال.",
+                    "فهم عام لدورة تطوير البرمجيات والمصطلحات التقنية."
+                ],
+                skills: ["التخطيط", "إدارة الفريق", "إدارة المخاطر", "التواصل", "المتابعة"],
+                techs: ["Jira", "Trello", "MS Project", "Asana", "Slack", "Excel", "Notion"],
+                roadmap: [
+                    { step: "أساسيات إدارة المشاريع (النطاق، الوقت، التكلفة)", prereq: "البداية من الصفر" },
+                    { step: "منهجيات العمل الرشيقة (Agile & Scrum)", prereq: "أساس المشاريع البرمجية" },
+                    { step: "إتقان أدوات الإدارة (Jira & Trello)", prereq: "تنظيم المهام" },
+                    { step: "إدارة المخاطر والتواصل مع أصحاب المصلحة", prereq: "مهارات قيادية" },
+                    { step: "التحضير لشهادات مهنية (CAPM / Scrum Master)", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "خطة وجدول زمني لمشروع تطبيق", desc: "تقسيم مشروع تطبيق صغير إلى مراحل ومهام وتقدير الجدول الزمني.", goal: "تعلم هيكل تجزئة العمل (WBS) وتحديد الأولويات.", prereq: "لا يتطلب خبرة سابقة." },
+                    { level: "متوسط", badge: "badge-inter", name: "إدارة سباق عمل (Sprint) على Jira", desc: "إعداد لوحة Scrum لفريق وتوزيع المهام ومتابعة الإنجاز.", goal: "تطبيق منهجية Agile عملياً في بيئة تطوير.", prereq: "يتطلب فهم أساسيات Agile وأداة Jira." },
+                    { level: "متقدم", badge: "badge-adv", name: "ملف إدارة مشروع متكامل وسجل مخاطر", desc: "إعداد خطة مشروع كاملة تشمل الميزانية، خطة التواصل، وتحليل المخاطر.", goal: "إتقان التخطيط الشامل للمشاريع التقنية.", prereq: "يتطلب خبرة في التخطيط، إدارة المخاطر، ومنهجيات الإدارة." }
+                ],
+                ai: "الذكاء الاصطناعي بيساعد في تحسين تقديرات الوقت وتوزيع الموارد، لكن القيادة البشرية تظل جوهر الإدارة."
+            },
+            machinelearning: {
+                title: "تعلم الآلة (Machine Learning)",
+                category: "الذكاء الاصطناعي",
+                hook: "لو داير تخلي الكمبيوتر يتعلم من البيانات ويتخذ قرارات، فمجال تعلم الآلة هو المدخل الأساسي.",
+                def: "تعلم الآلة هو بناء نماذج قادرة على التعلم من البيانات وإعطاء توقعات أو قرارات دون برمجة صريحة لكل حالة.",
+                daily: "المتخصص بيجمع وينظف البيانات، بيبني النماذج، بيدربها ويحسن أداءها، وبيقيّم نتائجها.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التقنية، البنوك، شركات التجارة الإلكترونية، والمراكز البحثية.",
+                reqs: [
+                    "البيئات السحابية (موصى بها للمبتدئين): حاسوب بذاكرة 4GB إلى 8GB RAM يكفي تماماً عند استخدام Google Colab أو Kaggle مجاناً.",
+                    "التشغيل المحلي: يفضل حاسوب بذاكرة 16GB RAM لمعالجة مجموعات البيانات الكبيرة محلياً.",
+                    "أساسيات الرياضيات والإحصاء وإتقان لغة Python."
+                ],
+                skills: ["الإحصاء", "البرمجة", "معالجة البيانات", "تقييم النماذج", "تحسين الأداء"],
+                techs: ["Python", "Scikit-learn", "Pandas", "NumPy", "XGBoost", "Google Colab", "Jupyter"],
+                roadmap: [
+                    { step: "إتقان Python وهياكل البيانات", prereq: "البداية الأساسية" },
+                    { step: "الرياضيات والإحصاء والجبر الخطي", prereq: "أساس فهم الخوارزميات" },
+                    { step: "معالجة البيانات (NumPy & Pandas)", prereq: "يتطلب Python" },
+                    { step: "التعلم الموجّه وغير الموجّه (Scikit-learn)", prereq: "يتطلب الإحصاء و Pandas" },
+                    { step: "تقييم النماذج وهندسة الميزات", prereq: "تحسين دقة التوقعات" },
+                    { step: "مشاريع تطبيقية ومسابقات Kaggle", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "نموذج تصنيف البيانات", desc: "بناء نموذج يتنبأ بفئة البيانات (مثل تصنيف الرسائل أو قبول القروض).", goal: "فهم خطوات تدريب النموذج وتقسيم البيانات وقياس الدقة.", prereq: "يتطلب أساسيات Python ومكتبتي Pandas و Scikit-learn." },
+                    { level: "متوسط", badge: "badge-inter", name: "نموذج توقع أسعار العقارات", desc: "تنظيف بيانات حقيقية وهندسة الميزات وبناء نموذج انحدار (Regression).", goal: "التعامل مع البيانات المفقودة ومقارنة عدة خوارزميات.", prereq: "يتطلب إتقان معالجة البيانات وتقييم النماذج." },
+                    { level: "متقدم", badge: "badge-adv", name: "نظام توصية منتجات أو أفلام", desc: "بناء محرك توصية يقترح عناصر مناسبة للمستخدم بناءً على تفضيلاته.", goal: "تطبيق خوارزميات التجميع والتصفية التعاونية في منتج عملي.", prereq: "يتطلب خبرة في الجبر الخطي، الإحصاء، وخوارزميات ML." }
+                ],
+                ai: "تعلم الآلة هو قلب الذكاء الاصطناعي، والأدوات بتتطور بسرعة، لكن فهم الرياضيات خلف النماذج يظل تميزًا كبيرًا."
+            },
+            deeplearning: {
+                title: "التعلم العميق (Deep Learning)",
+                category: "الذكاء الاصطناعي",
+                hook: "لو داير تتعمق في الشبكات العصبية اللي بتحل مشاكل معقدة زي التعرف على الصور والصوت، فمجال التعلم العميق هو المسار.",
+                def: "التعلم العميق هو فرع من تعلم الآلة يستخدم شبكات عصبية متعددة الطبقات لحل مشاكل معقدة.",
+                daily: "المتخصص بيصمم الشبكات العصبية، بيدربها على بيانات ضخمة، وبيحسن أداءها باستخدام تقنيات متقدمة.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التقنية الكبرى، المراكز البحثية، وشركات الصحة والتكنولوجيا.",
+                reqs: [
+                    "البيئات السحابية (الحل العملي للطلاب): يمكنك التدريب مجاناً عبر وحدات GPU في Google Colab أو Kaggle دون الحاجة لشراء جهاز باهظ الثمن.",
+                    "التشغيل المحلي: تدريب الشبكات العميقة محلياً يتطلب بطاقة رسوميات NVIDIA GPU وذاكرة 16GB RAM على الأقل.",
+                    "أساسيات قوية في الرياضيات وتعلم الآلة ولغة Python."
+                ],
+                skills: ["الرياضيات", "الشبكات العصبية", "تحسين الأداء", "التعامل مع البيانات الضخمة"],
+                techs: ["TensorFlow", "PyTorch", "Keras", "CUDA", "Python", "Google Colab"],
+                roadmap: [
+                    { step: "أساسيات تعلم الآلة والرياضيات", prereq: "متطلب أساسي قبل البدء" },
+                    { step: "الشبكات العصبية الاصطناعية (ANN)", prereq: "أساس التعلم العميق" },
+                    { step: "الشبكات الالتفافية للصور (CNN)", prereq: "يتطلب ANN" },
+                    { step: "الشبكات المتكررة للتسلسلات (RNN/LSTM)", prereq: "يتطلب ANN" },
+                    { step: "معمارية المحولات (Transformers)", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "التعرف على الأرقام المكتوبة بخط اليد", desc: "بناء شبكة عصبية بسيطة على مجموعة بيانات MNIST باستخدام PyTorch أو Keras.", goal: "فهم الطبقات العصبية ودوال التنشيط وعملية التدريب.", prereq: "يتطلب إتقان Python وأساسيات تعلم الآلة." },
+                    { level: "متوسط", badge: "badge-inter", name: "تصنيف الصور الطبية أو الزراعية", desc: "استخدام التعلم المنقول (Transfer Learning) لتصنيف صور أمراض النباتات.", goal: "الاستفادة من النماذج المدربة مسبقاً لتحقيق دقة عالية.", prereq: "يتطلب فهم شبكات CNN واستخدام بيئة GPU سحابية." },
+                    { level: "متقدم", badge: "badge-adv", name: "نموذج تحليل تسلسلي أو توليدي", desc: "بناء وتدريب نموذج يعتمد على الانتباه (Attention) لمعالجة تسلسلات معقدة.", goal: "فهم المعماريات الحديثة في الذكاء الاصطناعي.", prereq: "يتطلب خبرة عميقة في PyTorch/TensorFlow والرياضيات." }
+                ],
+                ai: "التعلم العميق هو المحرك الأساسي للثورة الحالية في الذكاء الاصطناعي، من الصور للنصوص للتوليد."
+            },
+            datascience: {
+                title: "علم البيانات (Data Science)",
+                category: "الذكاء الاصطناعي / علوم الحاسوب",
+                hook: "لو داير تحول البيانات لفهم عميق وقرارات استراتيجية، فمجال علم البيانات بيجمع بين البرمجة والإحصاء والفهم التجاري.",
+                def: "علم البيانات هو مجال متعدد التخصصات يستخرج رؤى من البيانات باستخدام الإحصاء والبرمجة والتعلم الآلي.",
+                daily: "المتخصص بيجمع البيانات، بينظفها، بيحللها، بيبني نماذج، وبيقدم تقارير وتوصيات.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التقنية، البنوك، شركات التجارة الإلكترونية، والمراكز البحثية.",
+                reqs: [
+                    "الحد الأدنى للأجهزة: حاسوب بذاكرة 8GB RAM (أو 4GB RAM مع الاعتماد على بيئات Jupyter السحابية مثل Google Colab).",
+                    "المواصفات الموصى بها: ذاكرة 16GB RAM لتحليل مجموعات البيانات الكبيرة محلياً.",
+                    "أساسيات الإحصاء والبرمجة ومهارات تحليلية."
+                ],
+                skills: ["الإحصاء", "البرمجة", "تصور البيانات", "التعلم الآلي", "التواصل"],
+                techs: ["Python", "R", "Pandas", "SQL", "Tableau", "Scikit-learn", "Jupyter"],
+                roadmap: [
+                    { step: "Python و SQL", prereq: "البداية الأساسية" },
+                    { step: "الإحصاء والاحتمالات", prereq: "أساس الاستنتاج العلمي" },
+                    { step: "استكشاف وتنظيف البيانات (EDA)", prereq: "يتطلب Pandas و SQL" },
+                    { step: "تصور البيانات وسرد القصص", prereq: "عرض النتائج بوضوح" },
+                    { step: "بناء نماذج التنبؤ (Machine Learning)", prereq: "يتطلب الإحصاء وتنظيف البيانات" },
+                    { step: "مشاريع علم بيانات متكاملة", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تحليل استكشافي لمجموعة بيانات عامة", desc: "استكشاف بيانات صحية أو اقتصادية واستخراج أنماط ورسوم بيانية.", goal: "إتقان طرح الأسئلة الإحصائية وتنظيف البيانات.", prereq: "يتطلب أساسيات Python ومكتبة Pandas." },
+                    { level: "متوسط", badge: "badge-inter", name: "نموذج تنبؤ بمخاطر الائتمان", desc: "تحليل بيانات العملاء وبناء نموذج يتنبأ باحتمالية التعثر المالي.", goal: "الربط بين التحليل الإحصائي والتعلم الآلي لحل مشكلة تجارية.", prereq: "يتطلب إتقان الإحصاء ومكتبة Scikit-learn." },
+                    { level: "متقدم", badge: "badge-adv", name: "مشروع علم بيانات متكامل بواجهة عرض", desc: "جمع البيانات، تحليلها، بناء نموذج توقع، ونشره في تطبيق تفاعلي (Streamlit).", goal: "تقديم حل متكامل من البيانات الخام حتى واجهة المستخدم.", prereq: "يتطلب خبرة شاملة في البرمجة، الإحصاء، وتعلم الآلة." }
+                ],
+                ai: "علم البيانات هو الجسر بين البيانات والقرارات، والذكاء الاصطناعي بيعزز قدرات التحليل والتوقع."
+            },
+            computervision: {
+                title: "الرؤية الحاسوبية (Computer Vision)",
+                category: "الذكاء الاصطناعي",
+                hook: "لو داير تخلي الكمبيوتر يشوف ويفهم الصور والفيديوهات، فمجال الرؤية الحاسوبية هو المكان.",
+                def: "الرؤية الحاسوبية هي مجال تعليم الآلات فهم وتحليل الصور والفيديوهات.",
+                daily: "المتخصص بيبني نماذج للتعرف على الأشياء، تحليل الصور، وتتبع الحركة.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التقنية، أنظمة المراقبة الذكية، المراكز الطبية، والقطاع الصناعي.",
+                reqs: [
+                    "البيئات السحابية: حاسوب بذاكرة 8GB RAM يكفي عند تدريب النماذج على Google Colab GPU.",
+                    "التشغيل المحلي: يتطلب بطاقة رسوميات NVIDIA GPU وذاكرة 16GB RAM لتدريب نماذج الفيديو والصور محلياً.",
+                    "أساسيات الرياضيات ومعرفة بالتعلم العميق ولغة Python."
+                ],
+                skills: ["معالجة الصور", "التعلم العميق", "الرياضيات", "البرمجة"],
+                techs: ["OpenCV", "TensorFlow", "PyTorch", "YOLO", "Python", "CUDA"],
+                roadmap: [
+                    { step: "أساسيات Python ومعالجة الصور (OpenCV)", prereq: "البداية الأساسية" },
+                    { step: "الشبكات العصبية الالتفافية (CNN)", prereq: "يتطلب أساسيات التعلم العميق" },
+                    { step: "تصنيف الصور والتعلم المنقول", prereq: "يتطلب CNN" },
+                    { step: "كشف الأجسام (Object Detection - YOLO)", prereq: "يتطلب تصنيف الصور" },
+                    { step: "تقسيم الصور وتتبع الحركة", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "تطبيق فلاتر وكشف الوجوه في الصور", desc: "استخدام مكتبة OpenCV لتعديل الصور واكتشاف الوجوه في الكاميرا.", goal: "فهم كيفية تمثيل الصور رقمياً ومعالجتها.", prereq: "يتطلب أساسيات Python ومكتبة OpenCV." },
+                    { level: "متوسط", badge: "badge-inter", name: "نظام تصنيف صور مخصص", desc: "تدريب نموذج CNN للتعرف على فئات محددة من الصور بدقة عالية.", goal: "بناء وتقييم نماذج الرؤية العميقة.", prereq: "يتطلب إتقان أساسيات التعلم العميق وبيئة GPU سحابية." },
+                    { level: "متقدم", badge: "badge-adv", name: "نظام كشف وتتبع الأجسام في الفيديو", desc: "توظيف نموذج YOLO لعدّ وتتبع المركبات أو الأشخاص في بث فيديو.", goal: "بناء تطبيق رؤية حاسوبية يعمل في الزمن الحقيقي.", prereq: "يتطلب خبرة في PyTorch/YOLO ومعالجة الفيديو." }
+                ],
+                ai: "الرؤية الحاسوبية من أسرع مجالات الذكاء الاصطناعي تطورًا، مع تطبيقات في الطب والسيارات والأمن."
+            },
+            nlp: {
+                title: "معالجة اللغة الطبيعية (Natural Language Processing)",
+                category: "الذكاء الاصطناعي",
+                hook: "لو داير تخلي الكمبيوتر يفهم ويتكلم لغات البشر، فمجال معالجة اللغة الطبيعية هو المكان.",
+                def: "معالجة اللغة الطبيعية هي مجال تعليم الآلات فهم النصوص والكلام البشري وتحليلها وتوليدها.",
+                daily: "المتخصص بيبني نماذج لتحليل النصوص، الترجمة، تلخيص المحتوى، والإجابة على الأسئلة.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التقنية، شركات الإعلام، البنوك، ومراكز الأبحاث.",
+                reqs: [
+                    "البيئات السحابية: حاسوب بذاكرة 8GB RAM يكفي مع استخدام Google Colab GPU لتشغيل نماذج Transformers.",
+                    "التشغيل المحلي: يتطلب ذاكرة 16GB إلى 32GB RAM وبطاقة GPU قوية لتشغيل النماذج اللغوية محلياً.",
+                    "أساسيات تعلم الآلة والتعامل مع النصوص واللغويات."
+                ],
+                skills: ["التعلم العميق", "اللغويات", "البرمجة", "تحليل النصوص"],
+                techs: ["Python", "Transformers", "NLTK", "spaCy", "Hugging Face", "BERT"],
+                roadmap: [
+                    { step: "تنظيف ومعالجة النصوص (Text Preprocessing)", prereq: "يتطلب Python" },
+                    { step: "تمثيل النصوص (TF-IDF & Embeddings)", prereq: "أساس تحويل النص لأرقام" },
+                    { step: "نماذج التصنيف النصي الكلاسيكية", prereq: "يتطلب أساسيات ML" },
+                    { step: "الشبكات المتكررة ومعمارية Transformers", prereq: "يتطلب التعلم العميق" },
+                    { step: "النماذج اللغوية المدربة (BERT / AraBERT)", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "محلل مشاعر المراجعات العربية", desc: "بناء نموذج يصنف تعليقات العملاء إلى إيجابية وسلبية.", goal: "إتقان تنظيف النصوص العربية وتمثيلها رقمياً.", prereq: "يتطلب أساسيات Python ومبادئ تعلم الآلة." },
+                    { level: "متوسط", badge: "badge-inter", name: "نظام تلخيص أو تصنيف المقالات", desc: "استخدام مكتبة Hugging Face لتصنيف الأخبار أو تلخيص النصوص الطويلة.", goal: "التعامل مع النماذج اللغوية الجاهزة وضبطها.", prereq: "يتطلب فهم تمثيل النصوص وأساسيات التعلم العميق." },
+                    { level: "متقدم", badge: "badge-adv", name: "نظام إجابة على الأسئلة من المستندات", desc: "بناء محرك بحث دلالي يجيب عن أسئلة المستخدم من ملفات محددة.", goal: "تطبيق تقنيات البحث الدلالي والنماذج اللغوية الحديثة.", prereq: "يتطلب خبرة في Transformers قواعد البيانات المتجهة." }
+                ],
+                ai: "النماذج اللغوية الكبيرة ثوّرت المجال بشكل جذري، والاهتمام بتطبيقات NLP في تزايد مستمر."
+            },
+            genai: {
+                title: "الذكاء الاصطناعي التوليدي (Generative AI)",
+                category: "الذكاء الاصطناعي",
+                hook: "لو داير تكون جزء من الثورة اللي بتغير طريقة إنشاء المحتوى وبناء التطبيقات الذكية، فمجال الذكاء الاصطناعي التوليدي هو المكان.",
+                def: "الذكاء الاصطناعي التوليدي هو بناء وتوظيف نماذج قادرة على توليد نصوص وصور وفيديوهات وأكواد جديدة.",
+                daily: "المتخصص بيبني تطبيقات تعتمد على النماذج التوليدية، بيصمم أنظمة RAG، بيضبط النماذج، وبيقيّم جودة مخرجاتها.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التقنية، شركات البرمجيات، الإعلام، والمراكز البحثية.",
+                reqs: [
+                    "العمل عبر APIs والسحابة (مناسب للجميع): حاسوب بذاكرة 8GB RAM يكفي تماماً لبناء تطبيقات قوية عبر APIs أو Google Colab.",
+                    "التشغيل والتدريب المحلي: يتطلب بطاقة NVIDIA GPU بذاكرة VRAM عالية (12GB+) وذاكرة نظام 16GB-32GB RAM.",
+                    "إتقان Python وأساسيات التعامل مع واجهات البرمجة والتعلم العميق."
+                ],
+                skills: ["هندسة الأوامر (Prompt Engineering)", "أنظمة RAG", "التعلم العميق", "تقييم النماذج"],
+                techs: ["Python", "PyTorch", "Hugging Face", "LangChain", "Diffusers", "OpenAI/Gemini API"],
+                roadmap: [
+                    { step: "إتقان Python والتعامل مع APIs", prereq: "البداية الأساسية" },
+                    { step: "هندسة الأوامر وفهم النماذج اللغوية", prereq: "أساس التفاعل مع LLMs" },
+                    { step: "قواعد البيانات المتجهة وأنظمة RAG", prereq: "ربط النماذج ببياناتك الخاصة" },
+                    { step: "بناء الوكلاء الأذكياء (AI Agents)", prereq: "يتطلب RAG وأطر مثل LangChain" },
+                    { step: "الضبط الدقيق (Fine-Tuning) والتقييم", prereq: "مرحلة متقدمة تتطلب فهم التعلم العميق" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "مساعد تلخيص وتوليد محتوى عبر API", desc: "بناء أداة ويب تستخدم واجهة برمجية لنموذج لغوي لتلخيص النصوص وتنسيقها.", goal: "فهم كيفية دمج النماذج التوليدية في التطبيقات البرمجية.", prereq: "يتطلب أساسيات Python أو JavaScript والتعامل مع APIs." },
+                    { level: "متوسط", badge: "badge-inter", name: "مساعد ذكي للبحث في ملفات PDF (RAG)", desc: "بناء نظام يقرأ ملفات دراسية ويجيب عن الأسئلة بدقة مع ذكر المصدر.", goal: "إتقان تقنية التوليد المعزز بالاسترجاع (RAG) لمنع الهلوسة.", prereq: "يتطلب فهم قواعد البيانات المتجهة ومكتبة LangChain." },
+                    { level: "متقدم", badge: "badge-adv", name: "وكيل ذكي متعدد المهام (AI Agent)", desc: "بناء مساعد ينفذ خطوات متعددة مثل البحث، تحليل البيانات، وكتابة التقارير تلقائياً.", goal: "تصميم أنظمة ذكية مستقلة وتقييم موثوقيتها.", prereq: "يتطلب خبرة متقدمة في هندسة البرمجيات، RAG، وتقييم النماذج." }
+                ],
+                ai: "الذكاء الاصطناعي التوليدي يشهد توسعاً متسارعاً، وتتطلب الاستفادة المهنية منه جمعاً بين الهندسة البرمجية وفهم حدود النماذج."
+            },
+            aiengineering: {
+                title: "هندسة الذكاء الاصطناعي (AI Engineering)",
+                category: "الذكاء الاصطناعي",
+                hook: "لو داير تبني أنظمة ذكاء اصطناعي متكاملة وقابلة للتشغيل في الإنتاج، فمجال هندسة الذكاء الاصطناعي هو المسار.",
+                def: "هندسة الذكاء الاصطناعي هي بناء وتشغيل أنظمة AI في بيئات الإنتاج بكفاءة وموثوقية.",
+                daily: "المتخصص بيصمم بنية تحتية للنماذج، بينشرها، بيراقب أداءها، وبيضمن استقرارها.",
+                jobs: "من المجالات التي تتوفر فيها فرص عمل في شركات التقنية، البنوك، شركات البرمجيات، ومزودو الخدمات السحابية.",
+                reqs: [
+                    "العمل السحابي: حاسوب بذاكرة 8GB RAM يكفي عند تشغيل النماذج عبر السحابة أو APIs.",
+                    "التشغيل المحلي: يتطلب ذاكرة 16GB RAM (يفضل مع GPU) لتعبئة النماذج في Docker واختبارها محلياً.",
+                    "معرفة بالتعلم الآلي ومهارات هندسة البرمجيات والواجهات الخلفية."
+                ],
+                skills: ["التعلم الآلي", "هندسة البرمجيات", "DevOps", "السحابة", "المراقبة"],
+                techs: ["Python", "FastAPI", "Docker", "Kubernetes", "MLflow", "AWS/Azure"],
+                roadmap: [
+                    { step: "هندسة البرمجيات وبناء APIs (FastAPI)", prereq: "أساس التشغيل" },
+                    { step: "أساسيات تعلم الآلة والنماذج اللغوية", prereq: "فهم طبيعة النماذج" },
+                    { step: "تعبئة النماذج باستخدام Docker", prereq: "يتطلب Linux و APIs" },
+                    { step: "أساسيات MLOps وتتبع التجارب (MLflow)", prereq: "إدارة دورة حياة النموذج" },
+                    { step: "النشر السحابي ومراقبة الأداء والتكلفة", prereq: "مرحلة متقدمة" }
+                ],
+                projects: [
+                    { level: "مبتدئ", badge: "badge-beginner", name: "نشر نموذج عبر واجهة برمجية (API)", desc: "تغليف نموذج تعلم آلة في خدمة FastAPI لاستقبال البيانات وإرجاع التوقعات.", goal: "تحويل النموذج من دفتر تجارب إلى خدمة برمجية قابلة للاستخدام.", prereq: "يتطلب أساسيات Python وبناء REST APIs." },
+                    { level: "متوسط", badge: "badge-inter", name: "أتمتة تدريب وتحديث النموذج", desc: "بناء خط أنابيب يعيد تدريب النموذج عند توفر بيانات جديدة مع تسجيل النتائج.", goal: "تطبيق مبادئ MLOps لضمان استمرار دقة النموذج.", prereq: "يتطلب إتقان Docker وأدوات تتبع النماذج." },
+                    { level: "متقدم", badge: "badge-adv", name: "منصة نشر ومراقبة نماذج ذكاء اصطناعي", desc: "نشر نظام AI متكامل على السحابة مع مراقبة زمن الاستجابة واستهلاك الموارد.", goal: "بناء أنظمة ذكاء اصطناعي موثوقة وجاهزة للإنتاج الفعلي.", prereq: "يتطلب خبرة في السحابة، الحاويات، وهندسة البرمجيات." }
+                ],
+                ai: "هندسة الذكاء الاصطناعي هي الجسر بين النماذج والتطبيقات الحقيقية، وتزداد أهميتها مع توسع المؤسسات في دمج AI."
+            }
+        };
+
+        // Smart Search Normalization & Synonyms Dictionary
+        const searchSynonyms = {
+            "بايثون": ["python", "py"],
+            "جافا": ["java"],
+            "جافا سكريبت": ["javascript", "js", "جافاسكربت", "جافاسكريبت"],
+            "جافاسكربت": ["javascript", "js", "جافا سكريبت", "جافاسكريبت"],
+            "جافاسكريبت": ["javascript", "js", "جافا سكريبت", "جافاسكربت"],
+            "سي شارب": ["c#", "csharp", "سي شارب", ".net", "دوت نت"],
+            "سي بلس بلس": ["c++", "cpp"],
+            "فلاتر": ["flutter", "dart", "دارت", "فالتر"],
+            "فالتر": ["flutter", "dart", "فلاتر"],
+            "رياكت": ["react", "reactjs"],
+            "فيو": ["vue", "vuejs"],
+            "انجولار": ["angular"],
+            "نود": ["node", "nodejs", "node.js"],
+            "قواعد البيانات": ["database", "databases", "sql", "mysql", "postgresql", "mongodb", "oracle", "داتابيز"],
+            "داتابيز": ["database", "sql", "قواعد البيانات"],
+            "شبكات": ["networking", "network", "cisco", "tcp/ip", "الشبكات"],
+            "امن سيبراني": ["cybersecurity", "security", "الامن السيبراني", "اختراق", "حماية"],
+            "ذكاء اصطناعي": ["artificial intelligence", "ai", "الذكاء الاصطناعي"],
+            "تعلم الاله": ["machine learning", "ml", "تعلم الآلة"],
+            "تعلم عميق": ["deep learning", "dl", "التعلم العميق"],
+            "علم البيانات": ["data science", "تحليل البيانات", "data analysis"],
+            "تحليل البيانات": ["data analysis", "data science", "power bi", "excel"],
+            "تحليل الاعمال": ["business analysis", "تحليل الأعمال"],
+            "تحليل النظم": ["systems analysis", "uml"],
+            "واجهات امامية": ["frontend", "front-end", "html", "css", "الواجهات الأمامية"],
+            "واجهات خلفية": ["backend", "back-end", "الواجهات الخلفية", "خوادم"],
+            "فل ستاك": ["fullstack", "full-stack", "full stack", "متكاملة"],
+            "موبايل": ["mobile", "android", "ios", "تطبيقات الهاتف", "فلاتر"],
+            "هاتف": ["mobile", "android", "ios", "موبايل"],
+            "اختبار": ["testing", "qa", "quality assurance", "اختبار البرمجيات"],
+            "سحابة": ["cloud", "aws", "azure", "gcp", "الحوسبة السحابية"],
+            "ديف اوبس": ["devops", "docker", "kubernetes"],
+            "خوارزميات": ["algorithms", "algorithm", "هياكل البيانات", "حل المشكلات"],
+            "رؤية حاسوبية": ["computer vision", "opencv", "الرؤية الحاسوبية"],
+            "معالجة اللغات": ["nlp", "natural language processing", "معالجة اللغة الطبيعية"],
+            "توليدي": ["generative ai", "genai", "الذكاء الاصطناعي التوليدي", "chatgpt"],
+            "ادارة مشاريع": ["project management", "itpm", "agile", "scrum", "إدارة مشاريع"],
+            "نظم معلومات": ["information systems", "is", "نظم المعلومات"],
+            "تقنية معلومات": ["information technology", "it", "تقنية المعلومات"],
+            "علوم حاسوب": ["computer science", "cs", "علوم الحاسوب"],
+            "هندسة برمجيات": ["software engineering", "se", "هندسة البرمجيات"]
+        };
+
+        function normalizeSearchText(text) {
+            if (!text) return "";
+            return text
+                .toLowerCase()
+                .replace(/[\u064B-\u065F\u0670]/g, "") // إزالة التشكيل
+                .replace(/[أإآٱ]/g, "ا")
+                .replace(/ى/g, "ي")
+                .replace(/ة/g, "ه")
+                .replace(/ؤ/g, "و")
+                .replace(/ئ/g, "ي")
+                .replace(/[-_./\\()]+/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function expandSearchQuery(rawQuery) {
+            const normalized = normalizeSearchText(rawQuery);
+            const terms = new Set([normalized]);
+            const compact = normalized.replace(/\s+/g, "");
+            if (compact) terms.add(compact);
+
+            Object.keys(searchSynonyms).forEach(key => {
+                const normKey = normalizeSearchText(key);
+                const synonymsList = searchSynonyms[key].map(s => normalizeSearchText(s));
+                const allGroup = [normKey, ...synonymsList];
+
+                const isMatch = allGroup.some(item => 
+                    item === normalized || 
+                    (normalized.length >= 2 && (item.includes(normalized) || normalized.includes(item)))
+                );
+
+                if (isMatch) {
+                    allGroup.forEach(term => terms.add(term));
+                }
+            });
+
+            return Array.from(terms).filter(Boolean);
+        }
+
+        // Keyboard Accessibility Handler
+        function handleCardKeydown(event, callback) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                callback();
+            }
+        }
+
+        // Toggle WhatsApp button visibility (Home Page Only)
+        function updateWhatsAppVisibility(show) {
+            const waBtn = document.getElementById('homeWhatsappBtn');
+            if (waBtn) {
+                waBtn.style.display = show ? 'flex' : 'none';
+            }
+        }
+        
+        // Helper: Extract YouTube ID from URL
+        function getYouTubeId(url) {
+            if (!url) return null;
+            let match = url.match(/embed\/([a-zA-Z0-9_-]+)/);
+            if (match) return match[1];
+            match = url.match(/shorts\/([a-zA-Z0-9_-]+)/);
+            if (match) return match[1];
+            match = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+            if (match) return match[1];
+            match = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+            if (match) return match[1];
+            return null;
+        }
+        
+        // Helper: Create video embed HTML
+        function createVideoEmbed(video, index) {
+            const id = getYouTubeId(video.url);
+            if (!id) return '';
+            const isVertical = video.type === 'short';
+            const containerClass = isVertical ? 'video-container vertical' : 'video-container horizontal';
+            const safeTitle = video.title || 'فيديو توضيحي';
+            return `
+                <div style="margin-top: ${index > 0 ? '20px' : '0'};">
+                    <p style="font-weight: 700; color: var(--text-main); margin-bottom: 10px; font-size: 1rem;">${safeTitle}</p>
+                    <div class="${containerClass}">
+                        <iframe src="https://www.youtube.com/embed/${id}" title="${safeTitle}" loading="lazy" allowfullscreen 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                        </iframe>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Render functions
+        function renderMajors() {
+            const grid = document.getElementById('majorsGrid');
+            grid.innerHTML = '';
+            Object.keys(majors).forEach(id => {
+                const m = majors[id];
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `استكشف تخصص ${m.title} (${m.code})`);
+                card.style.backgroundImage = `url('${m.image}')`;
+                card.onclick = () => openMajor(id);
+                card.onkeydown = (e) => handleCardKeydown(e, () => openMajor(id));
+                card.innerHTML = `
+                    <div class="card-content">
+                        <span class="card-badge">${m.code}</span>
+                        <h3>${m.title}</h3>
+                        <p>${m.overview.substring(0, 100)}...</p>
+                        <div class="card-btn">استكشف التخصص ←</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        function renderFields(majorId) {
+            const major = majors[majorId];
+            const grid = document.getElementById('majorFieldsGrid');
+            grid.innerHTML = '';
+            major.fields.forEach(fid => {
+                if (!fields[fid]) return;
+                const f = fields[fid];
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `عرض تفاصيل مجال ${f.title}`);
+                if (f.image) {
+                    card.style.backgroundImage = `url('${f.image}')`;
+                }
+                card.style.minHeight = '260px';
+                card.onclick = () => openField(fid, majorId);
+                card.onkeydown = (e) => handleCardKeydown(e, () => openField(fid, majorId));
+                card.innerHTML = `
+                    <div class="card-content">
+                        <h3 style="font-size: 1.15rem;">${f.title}</h3>
+                        <p>${f.def.substring(0, 80)}...</p>
+                        <div class="card-btn">عرض التفاصيل ←</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        function openMajor(id) {
+            currentMajorId = id;
+            const m = majors[id];
+            if (!m) return;
+            document.getElementById('majorCode').textContent = m.code;
+            document.getElementById('majorTitle').textContent = m.title;
+            document.getElementById('majorFocus').textContent = m.hook;
+            document.getElementById('majorOverview').textContent = m.overview;
+            document.getElementById('majorStudies').textContent = m.studies;
+            document.getElementById('majorCareers').textContent = m.careers;
+            
+            renderFields(id);
+            
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('majorPage').style.display = 'block';
+            document.getElementById('fieldPage').style.display = 'none';
+            updateWhatsAppVisibility(false);
+            window.scrollTo(0, 0);
+        }
+        
+        function openField(fid, majorId) {
+            const f = fields[fid];
+            if (!f) return;
+            if (majorId) currentMajorId = majorId;
+            
+            document.getElementById('fieldCategory').textContent = f.category;
+            document.getElementById('fieldTitle').textContent = f.title;
+            document.getElementById('fieldHook').textContent = f.hook;
+            document.getElementById('fieldDef').textContent = f.def;
+            document.getElementById('fieldDaily').textContent = f.daily;
+            document.getElementById('fieldJobs').textContent = f.jobs;
+            
+            document.getElementById('fieldReqs').innerHTML = f.reqs.map(r => `<li>${r}</li>`).join('');
+            document.getElementById('fieldSkills').innerHTML = f.skills.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('fieldTechs').innerHTML = f.techs.map(t => `<span class="tech-tag">${t}</span>`).join('');
+            
+            document.getElementById('fieldRoadmap').innerHTML = f.roadmap.map((item, i) => {
+                const arrow = i < f.roadmap.length - 1 ? '<span class="roadmap-arrow" aria-hidden="true">←</span>' : '';
+                if (typeof item === 'string') {
+                    return `<span class="roadmap-step">${item}</span>${arrow}`;
+                }
+                const prereqHtml = item.prereq ? `<small>${item.prereq}</small>` : '';
+                return `<span class="roadmap-step">${item.step}${prereqHtml}</span>${arrow}`;
+            }).join('');
+            
+            document.getElementById('fieldProjects').innerHTML = f.projects.map(p => `
+                <div class="project-card">
+                    <div><span class="card-badge ${p.badge}" style="margin-bottom: 6px;">${p.level}</span></div>
+                    <h4 style="font-size: 1.05rem; margin-bottom: 4px;">${p.name}</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">${p.desc}</p>
+                    ${p.goal || p.prereq ? `
+                        <div class="project-meta">
+                            ${p.goal ? `<div style="margin-bottom: 4px;"><strong>🎯 الهدف والمهارة:</strong> ${p.goal}</div>` : ''}
+                            ${p.prereq ? `<div><strong>📌 المتطلب السابق:</strong> ${p.prereq}</div>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            document.getElementById('fieldAiText').textContent = f.ai;
+            
+            // Render videos
+            const videoContainer = document.getElementById('fieldVideoContainer');
+            const videoExtra = document.getElementById('fieldVideoExtra');
+            const videos = fieldVideos[fid];
+            
+            if (videos && videos.videos.length > 0) {
+                const firstVideo = videos.videos[0];
+                const id1 = getYouTubeId(firstVideo.url);
+                const isVertical = firstVideo.type === 'short';
+                const firstTitle = firstVideo.title || f.title;
+                videoContainer.className = 'video-container ' + (isVertical ? 'vertical' : 'horizontal');
+                videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${id1}" title="${firstTitle}" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+                
+                if (videos.videos.length > 1) {
+                    videoExtra.innerHTML = videos.videos.slice(1).map((v, i) => createVideoEmbed(v, i)).join('');
+                } else {
+                    videoExtra.innerHTML = '';
+                }
+            } else {
+                videoContainer.className = 'video-container horizontal';
+                videoContainer.innerHTML = '<p style="color: var(--text-muted); padding: 20px; text-align: center;">الفيديو غير متوفر حاليًا</p>';
+                videoExtra.innerHTML = '';
+            }
+            
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('majorPage').style.display = 'none';
+            document.getElementById('fieldPage').style.display = 'block';
+            updateWhatsAppVisibility(false);
+            window.scrollTo(0, 0);
+        }
+        
+        function goHome() {
+            document.getElementById('homeView').style.display = 'block';
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('majorPage').style.display = 'none';
+            document.getElementById('fieldPage').style.display = 'none';
+            const currentQuery = document.getElementById('searchInput').value.trim();
+            if (currentQuery) {
+                handleSearch();
+            } else {
+                document.getElementById('searchResultsSection').style.display = 'none';
+                document.getElementById('mainContentGroup').style.display = 'block';
+            }
+            updateWhatsAppVisibility(true);
+            window.scrollTo(0, 0);
+        }
+        
+        function goBackToMajor() {
+            if (currentMajorId) {
+                openMajor(currentMajorId);
+            } else {
+                goHome();
+            }
+        }
+        
+        function openIntroPage() {
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('introPage').style.display = 'block';
+            document.getElementById('majorPage').style.display = 'none';
+            document.getElementById('fieldPage').style.display = 'none';
+            updateWhatsAppVisibility(false);
+            window.scrollTo(0, 0);
+        }
+        
+        // Smart Search
+        function handleSearch() {
+            const rawQuery = document.getElementById('searchInput').value.trim();
+            const resultsSection = document.getElementById('searchResultsSection');
+            const resultsGrid = document.getElementById('searchResultsGrid');
+            const mainContent = document.getElementById('mainContentGroup');
+            
+            if (!rawQuery) {
+                resultsSection.style.display = 'none';
+                mainContent.style.display = 'block';
+                return;
+            }
+            
+            resultsSection.style.display = 'block';
+            mainContent.style.display = 'none';
+            resultsGrid.innerHTML = '';
+            
+            const searchTerms = expandSearchQuery(rawQuery);
+            const results = [];
+            
+            // Search majors
+            Object.keys(majors).forEach(id => {
+                const m = majors[id];
+                const rawText = `${m.title} ${m.code} ${m.overview} ${m.studies} ${m.careers}`;
+                const normText = normalizeSearchText(rawText);
+                const compactText = normText.replace(/\s+/g, "");
+
+                const matched = searchTerms.some(term => {
+                    const compactTerm = term.replace(/\s+/g, "");
+                    return normText.includes(term) || (compactTerm.length >= 2 && compactText.includes(compactTerm));
+                });
+
+                if (matched) {
+                    results.push({ type: 'major', id, title: m.title, desc: m.overview.substring(0, 80) + '...' });
+                }
+            });
+            
+            // Search fields
+            Object.keys(fields).forEach(id => {
+                const f = fields[id];
+                const rawText = `${f.title} ${f.category} ${f.def} ${f.daily} ${f.skills.join(' ')} ${f.techs.join(' ')}`;
+                const normText = normalizeSearchText(rawText);
+                const compactText = normText.replace(/\s+/g, "");
+
+                const matched = searchTerms.some(term => {
+                    const compactTerm = term.replace(/\s+/g, "");
+                    return normText.includes(term) || (compactTerm.length >= 2 && compactText.includes(compactTerm));
+                });
+
+                if (matched) {
+                    let parentMajor = null;
+                    Object.keys(majors).forEach(mid => {
+                        if (majors[mid].fields.includes(id)) parentMajor = mid;
+                    });
+                    results.push({ type: 'field', id, title: f.title, desc: f.def.substring(0, 80) + '...', majorId: parentMajor });
+                }
+            });
+            
+            if (results.length === 0) {
+                resultsGrid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 30px;">لا توجد نتائج مطابقة. جرب كتابة اسم التقنية أو التخصص بالعربية أو الإنجليزية.</p>';
+                return;
+            }
+            
+            results.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `عرض ${r.type === 'major' ? 'تخصص' : 'مجال'} ${r.title}`);
+                card.style.minHeight = '220px';
+                card.style.backgroundImage = 'none';
+                card.style.backgroundColor = 'var(--bg-soft)';
+                const openAction = () => {
+                    if (r.type === 'major') openMajor(r.id);
+                    else if (r.type === 'field' && r.majorId) openField(r.id, r.majorId);
+                };
+                card.onclick = openAction;
+                card.onkeydown = (e) => handleCardKeydown(e, openAction);
+                card.innerHTML = `
+                    <div class="card-content">
+                        <span class="card-badge">${r.type === 'major' ? 'تخصص' : 'مجال'}</span>
+                        <h3 style="font-size: 1.15rem;">${r.title}</h3>
+                        <p>${r.desc}</p>
+                        <div class="card-btn">عرض ←</div>
+                    </div>
+                `;
+                resultsGrid.appendChild(card);
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMajors();
+            updateWhatsAppVisibility(true);
+        });
+    </script>
+</body>
+</html>
+
